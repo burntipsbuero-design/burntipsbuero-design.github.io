@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>halloTalk – Regiepult</title>
+  <!-- Inline SVG App-Icon (offline, ohne externe Ressourcen) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0e'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%238b0000' stroke-width='4'/%3E%3Ccircle cx='22' cy='24' r='5' fill='%23a51c1c'/%3E%3Crect x='32' y='20' width='16' height='8' rx='4' fill='%23e8e4dc'/%3E%3Crect x='16' y='36' width='32' height='8' rx='4' fill='%23e8e4dc' opacity='0.7'/%3E%3C/svg%3E">
+  <!-- Inline PWA Web App Manifest fuer Vollbild-Installation auf Android -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22halloTalk%20%E2%80%93%20Regiepult%22%2C%22short_name%22%3A%22halloTalk%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0c0e%22%2C%22theme_color%22%3A%22%230b0c0e%22%2C%22orientation%22%3A%22portrait%22%7D">
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & BASIS-LAYOUT (Saal-tauglich, tiefdunkel, augenschonend)
+       ========================================================================= */
+    :root {
+      --bg: #0b0c0e;
+      --surface: #16191f;
+      --surface-elev: #1d212a;
+      --surface-press: #252a36;
+      --border: #2a2f3a;
+      --border-soft: #20242e;
+      --text: #e8e4dc;
+      --text-muted: #8b92a1;
+      --text-dim: #5c6373;
+      --ruby: #8b0000;
+      --ruby-bright: #a51c1c;
+      --ruby-tint: rgba(139, 0, 0, 0.24);
+      --ruby-glow: rgba(165, 28, 28, 0.45);
+      --radius-sm: 8px;
+      --radius-md: 11px;
+      --radius-lg: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      outline: none;
+      transition: background-color 0.12s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.18s ease;
+    }
+
+    button:active,
+    button.is-pressing {
+      background-color: var(--surface-press);
+      transform: scale(0.98);
+    }
+
+    /* Ruhiges, kurzes Aufleuchten als einziges Stempel-Feedback */
+    button.flash-stamp {
+      border-color: var(--ruby-bright) !important;
+      box-shadow: 0 0 0 2px var(--ruby-glow), inset 0 0 12px var(--ruby-tint) !important;
+    }
+
+    /* =========================================================================
+       180-GRAD-BUEHNE (dreht gesamte App inklusive aller Overlays)
+       ========================================================================= */
+    #app-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      padding:
+        max(8px, env(safe-area-inset-top))
+        max(8px, env(safe-area-inset-right))
+        max(8px, env(safe-area-inset-bottom))
+        max(8px, env(safe-area-inset-left));
+      gap: 7px;
+      overflow: hidden;
+      transform-origin: center center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #app-stage.rotated-180 {
+      transform: rotate(180deg);
+    }
+
+    /* =========================================================================
+       1. SCHMALE KOPFZEILE
+       ========================================================================= */
+    .top-bar {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .btn-rotate {
+      min-width: 48px;
+      padding: 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-rotate.is-active {
+      background-color: var(--ruby);
+      border-color: var(--ruby-bright);
+      color: var(--text);
+    }
+
+    .block-tabs {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #101217;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      min-width: 0;
+    }
+
+    .block-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 2px;
+    }
+
+    .block-tab.is-active {
+      background: var(--surface-elev);
+      border-color: var(--ruby-bright);
+      color: var(--text);
+    }
+
+    .btn-log {
+      min-width: 56px;
+      padding: 0 9px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .log-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 1px 5px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       2. KOMPAKTES FUNKLOG (3 bis 4 Zeilen + sichere Pfeil-Scrolltasten)
+       ========================================================================= */
+    .funklog-box {
+      display: flex;
+      align-items: stretch;
+      height: 98px;
+      flex-shrink: 0;
+      background: #0f1116;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .funklog-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      scrollbar-width: none;
+    }
+
+    .funklog-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .log-row {
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .log-row-wrap {
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .log-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .log-sep {
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .log-speaker {
+      color: #c9c3b8;
+      font-weight: 600;
+      flex-shrink: 0;
+      max-width: 36%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .log-speaker-switch {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .log-arrow {
+      color: var(--ruby-bright);
+      font-size: 10px;
+      margin-right: 2px;
+    }
+
+    .log-text {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .log-text.is-joker {
+      color: #f0dcd8;
+      font-weight: 600;
+    }
+
+    .log-empty {
+      margin: auto 0;
+      font-size: 12px;
+      color: var(--text-dim);
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .log-scroll-col {
+      width: 34px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-soft);
+      background: #12151b;
+    }
+
+    .btn-scroll {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      color: var(--text-muted);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-scroll:first-child {
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .btn-scroll:active {
+      background: var(--surface-press);
+      color: var(--text);
+      transform: none;
+    }
+
+    /* =========================================================================
+       3. SPRECHER-BANK
+       ========================================================================= */
+    .section-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .section-meta strong {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .speaker-section {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .speaker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .speaker-grid.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .speaker-btn {
+      min-height: 50px;
+      padding: 6px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .speaker-btn.is-active {
+      background: var(--ruby-tint);
+      border-color: var(--ruby-bright);
+      box-shadow: inset 0 0 0 1px rgba(165, 28, 28, 0.35);
+    }
+
+    .speaker-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .speaker-org {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       4. GROSSE JOKER-BUEHNE (Hauptfokus, nimmt groessten Platz ein)
+       ========================================================================= */
+    .joker-section {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .joker-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .joker-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .joker-btn.is-empty {
+      background: #101318;
+      border: 1.5px dashed #323846;
+      color: var(--text-dim);
+    }
+
+    .joker-btn.is-filled {
+      background: var(--surface-elev);
+      border: 1px solid #353c4a;
+      color: var(--text);
+    }
+
+    .joker-empty-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .joker-hash {
+      position: absolute;
+      top: 7px;
+      left: 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ruby-bright);
+      opacity: 0.9;
+    }
+
+    .joker-slot-num {
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .joker-label {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       5. SCHMALE FUSSZEILE (3 ruhige Ausloeser)
+       ========================================================================= */
+    .footer-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+
+    .footer-btn {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .footer-btn-accent {
+      background: #1b1f27;
+      border-color: #363d4c;
+    }
+
+    .footer-icon {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       OVERLAY-SYSTEM (alles innerhalb von #app-stage fuer volle 180°-Treue)
+       ========================================================================= */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+    }
+
+    .overlay.is-open {
+      display: flex;
+    }
+
+    .overlay-backdrop {
+      flex: 1;
+      background: rgba(5, 6, 8, 0.76);
+    }
+
+    .drawer-sheet {
+      background: #11141a;
+      border-top: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      padding:
+        12px
+        max(10px, env(safe-area-inset-right))
+        max(10px, env(safe-area-inset-bottom))
+        max(10px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Dialog-Konvention: Links BREIT (~70%) Abbrechen, Rechts KOMPAKT (~30%) OK */
+    .dialog-actions {
+      display: grid;
+      grid-template-columns: 7fr 3fr;
+      gap: 8px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .btn-cancel {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .btn-ok {
+      background: var(--ruby);
+      border-color: var(--ruby-bright);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .btn-ok:active {
+      background: var(--ruby-bright);
+    }
+
+    .btn-wide-close {
+      width: 100%;
+      height: 48px;
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       PATRONEN-OVERLAY
+       ========================================================================= */
+    .patrone-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .patrone-tab {
+      height: 38px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #151820;
+      border-color: var(--border-soft);
+    }
+
+    .patrone-tab.is-active {
+      background: var(--ruby-tint);
+      border-color: var(--ruby-bright);
+      color: var(--text);
+    }
+
+    .patrone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .patrone-btn {
+      min-height: 76px;
+      padding: 8px 6px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      background: var(--surface-elev);
+      border-color: #323846;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-word;
+    }
+
+    /* =========================================================================
+       INTERNE 180°-SICHERE MINI-TASTATUR (KEIN <input>, KEINE System-Tastatur)
+       ========================================================================= */
+    .kb-overlay {
+      z-index: 60;
+    }
+
+    .kb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kb-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-kb-clear-slot {
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #d9a0a0;
+      background: rgba(139, 0, 0, 0.16);
+      border-color: rgba(165, 28, 28, 0.55);
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .btn-kb-clear-slot.is-visible {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Reines DIV-Anzeigefeld statt input/textarea */
+    .kb-display-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 8px 10px;
+      background: #0b0c0e;
+      border: 1px solid var(--ruby-bright);
+      border-radius: var(--radius-md);
+    }
+
+    .kb-display {
+      flex: 1;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      min-height: 22px;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .kb-placeholder {
+      color: var(--text-dim);
+      font-weight: 400;
+    }
+
+    .kb-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 18px;
+      background: var(--ruby-bright);
+      vertical-align: text-bottom;
+      margin-left: 1px;
+      animation: kbBlink 1s step-end infinite;
+    }
+
+    @keyframes kbBlink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+
+    .btn-kb-wipe {
+      width: 28px;
+      height: 28px;
+      border-radius: 99px;
+      font-size: 14px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border-color: var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kb-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .kb-row {
+      display: flex;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .kb-key {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      font-size: 15px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+
+    .kb-key.is-num {
+      height: 34px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #13161c;
+    }
+
+    .kb-key.is-fn {
+      background: #1e232d;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .kb-key.is-shift-active {
+      background: var(--ruby-tint);
+      border-color: var(--ruby-bright);
+      color: var(--text);
+    }
+
+    .kb-key.w-shift { flex: 1.45; }
+    .kb-key.w-back  { flex: 1.55; }
+    .kb-key.w-space { flex: 4.5; font-size: 12px; color: var(--text-muted); }
+
+    /* =========================================================================
+       PROTOKOLL- & EXPORT-OVERLAY
+       ========================================================================= */
+    .export-overlay {
+      z-index: 50;
+      background: var(--bg);
+      padding:
+        max(10px, env(safe-area-inset-top))
+        max(10px, env(safe-area-inset-right))
+        max(10px, env(safe-area-inset-bottom))
+        max(10px, env(safe-area-inset-left));
+      gap: 10px;
+    }
+
+    .export-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .export-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .export-subtitle {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .export-log-box {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      background: #0f1116;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .export-log-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      scrollbar-width: none;
+    }
+
+    .export-log-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .export-log-item {
+      font-size: 13px;
+      line-height: 1.38;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #181c24;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      align-items: baseline;
+    }
+
+    .export-log-item:last-child {
+      border-bottom: none;
+    }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .export-btn {
+      height: 44px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface-elev);
+      border-color: var(--border);
+      padding: 0 8px;
+    }
+
+    .export-btn.is-done {
+      border-color: var(--ruby-bright);
+      background: var(--ruby-tint);
+      color: var(--text);
+    }
+
+    .export-utils {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .export-util-btn {
+      height: 40px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #13161c;
+      border-color: var(--border-soft);
+    }
+
+    .export-util-btn.is-danger {
+      color: #cf9696;
+      border-color: rgba(139, 0, 0, 0.45);
+    }
+
+    .clear-confirm-box {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      background: #141013;
+      border: 1px solid var(--ruby-bright);
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+    }
+
+    .clear-confirm-box.is-open {
+      display: flex;
+    }
+
+    .clear-confirm-text {
+      font-size: 12px;
+      color: var(--text);
+      text-align: center;
+    }
+
+    /* Kompakte Anpassung fuer sehr kleine Viewports */
+    @media (max-height: 680px) {
+      .funklog-box { height: 78px; }
+      .speaker-btn { min-height: 42px; padding: 4px; }
+      .footer-bar { height: 46px; }
+      .kb-key { height: 36px; font-size: 14px; }
+      .kb-key.is-num { height: 30px; }
+      .patrone-btn { min-height: 62px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Gesamter App-Container: wird bei 180°-Modus als Einheit gedreht -->
+  <div id="app-stage">
+
+    <!-- 1. SCHMALE KOPFZEILE -->
+    <header class="top-bar">
+      <button id="btn-rotate" class="btn-rotate" type="button" aria-label="180 Grad drehen">180°</button>
+      <nav id="block-tabs" class="block-tabs" aria-label="Programm-Blöcke"></nav>
+      <button id="btn-open-log" class="btn-log" type="button" aria-label="Protokoll und Export">
+        <span>Log</span>
+        <span id="log-count-badge" class="log-badge">0</span>
+      </button>
+    </header>
+
+    <!-- 2. KOMPAKTES FUNKLOG -->
+    <section class="funklog-box" aria-label="Funklog">
+      <div id="main-log-list" class="funklog-list"></div>
+      <div class="log-scroll-col">
+        <button id="btn-log-up" class="btn-scroll" type="button" aria-label="Hochblättern">▲</button>
+        <button id="btn-log-down" class="btn-scroll" type="button" aria-label="Runterblättern">▼</button>
+      </div>
+    </section>
+
+    <!-- 3. SPRECHER-BANK -->
+    <section class="speaker-section" aria-label="Sprecher">
+      <div class="section-meta">
+        <strong id="block-meta-title">15:00 Begrüßung</strong>
+        <span>Halten = umbenennen</span>
+      </div>
+      <div id="speaker-grid" class="speaker-grid"></div>
+    </section>
+
+    <!-- 4. GROSSE JOKER-BUEHNE (immer sichtbar ueber alle Bloecke) -->
+    <section class="joker-section" aria-label="Joker-Bühne">
+      <div class="section-meta">
+        <strong>JOKER · Rote Fäden</strong>
+        <span>Tippen = Stempel · Halten = ändern</span>
+      </div>
+      <div id="joker-grid" class="joker-grid"></div>
+    </section>
+
+    <!-- 5. SCHMALE FUSSZEILE -->
+    <footer class="footer-bar">
+      <button id="btn-folie" class="footer-btn" type="button">
+        <span class="footer-icon">◎</span><span>Folie</span>
+      </button>
+      <button id="btn-patronen" class="footer-btn footer-btn-accent" type="button">
+        <span class="footer-icon">▤</span><span>Patronen</span>
+      </button>
+      <button id="btn-tastatur" class="footer-btn" type="button">
+        <span class="footer-icon">⌨</span><span>Tastatur</span>
+      </button>
+    </footer>
+
+    <!-- =======================================================================
+         AUFKLAPP-OVERLAY: PATRONEN
+         ======================================================================= -->
+    <div id="patronen-overlay" class="overlay" aria-hidden="true">
+      <div id="patronen-backdrop" class="overlay-backdrop"></div>
+      <div class="drawer-sheet">
+        <div class="section-meta">
+          <strong>PATRONEN</strong>
+          <span>Tippen = Stempel · Halten = umbenennen</span>
+        </div>
+        <div id="patrone-tabs" class="patrone-tabs"></div>
+        <div id="patrone-grid" class="patrone-grid"></div>
+        <button id="btn-patronen-cancel" class="btn-wide-close" type="button">Abbrechen</button>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         INTERNE 180°-SICHERE MINI-TASTATUR (ohne <input>/<textarea>)
+         ======================================================================= -->
+    <div id="kb-overlay" class="overlay kb-overlay" aria-hidden="true">
+      <div id="kb-backdrop" class="overlay-backdrop"></div>
+      <div class="drawer-sheet">
+        <div class="kb-header">
+          <div id="kb-title" class="kb-title">Freie Notiz</div>
+          <button id="btn-kb-clear-slot" class="btn-kb-clear-slot" type="button">Leeren</button>
+        </div>
+
+        <!-- Reines DIV-Anzeigefeld mit CSS-Cursor -->
+        <div class="kb-display-wrap">
+          <div id="kb-display" class="kb-display"></div>
+          <button id="btn-kb-wipe" class="btn-kb-wipe" type="button" aria-label="Text löschen">×</button>
+        </div>
+
+        <!-- Deutsches QWERTZ-Tastenfeld -->
+        <div id="kb-rows" class="kb-rows"></div>
+
+        <!-- Dialog-Konvention: links breit (~70%) Abbrechen, rechts kompakt (~30%) OK -->
+        <div class="dialog-actions">
+          <button id="btn-kb-cancel" class="btn-cancel" type="button">Abbrechen</button>
+          <button id="btn-kb-ok" class="btn-ok" type="button">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         PROTOKOLL- & EXPORT-OVERLAY
+         ======================================================================= -->
+    <div id="export-overlay" class="overlay export-overlay" aria-hidden="true">
+      <div class="export-header">
+        <div class="export-title">halloTalk · Funkprotokoll</div>
+        <div id="export-count" class="export-subtitle">0 Einträge</div>
+      </div>
+
+      <div class="export-log-box">
+        <div id="export-log-list" class="export-log-list"></div>
+        <div class="log-scroll-col">
+          <button id="btn-export-up" class="btn-scroll" type="button" aria-label="Hochblättern">▲</button>
+          <button id="btn-export-down" class="btn-scroll" type="button" aria-label="Runterblättern">▼</button>
+        </div>
+      </div>
+
+      <div class="export-grid">
+        <button id="btn-copy-txt" class="export-btn" type="button">Klartext kopieren</button>
+        <button id="btn-copy-jsonl" class="export-btn" type="button">JSONL kopieren</button>
+        <button id="btn-dl-jsonl" class="export-btn" type="button">.jsonl laden</button>
+        <button id="btn-dl-txt" class="export-btn" type="button">.txt laden</button>
+      </div>
+
+      <div id="export-utils" class="export-utils">
+        <button id="btn-undo-last" class="export-util-btn" type="button">Letzten entfernen</button>
+        <button id="btn-clear-ask" class="export-util-btn is-danger" type="button">Protokoll leeren</button>
+      </div>
+
+      <!-- Zweistufige Inline-Bestaetigung (kein confirm()) -->
+      <div id="clear-confirm-box" class="clear-confirm-box">
+        <div class="clear-confirm-text">Alle Einträge im Funkprotokoll unwiderruflich leeren?</div>
+        <div class="dialog-actions">
+          <button id="btn-clear-cancel" class="btn-cancel" type="button">Abbrechen</button>
+          <button id="btn-clear-ok" class="btn-ok" type="button">OK</button>
+        </div>
+      </div>
+
+      <button id="btn-export-close" class="btn-wide-close" type="button">Schließen</button>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         KONFIGURATION: IHK TAX TALK (26.11.2026, Muenchen)
+         ======================================================================= */
+      const STORAGE_KEY = 'hallotalk_ihk_tax_talk_2026_v1';
+      const LONG_PRESS_MS = 550;
+
+      const BLOCKS = [
+        {
+          id: 'Start',
+          tabLabel: 'Start',
+          title: '15:00 Begrüßung',
+          defaultPatroneTab: 'wertung',
+          speakers: [
+            { id: 'sp_horn', name: 'Horn', org: 'IHK' },
+            { id: 'sp_clemens', name: 'Clemens', org: 'Mod.' },
+            { id: 'sp_publikum', name: 'Publikum', org: '' }
+          ]
+        },
+        {
+          id: 'Welt',
+          tabLabel: 'Welt',
+          title: '15:10 Steuerwelt',
+          defaultPatroneTab: 'ki',
+          speakers: [
+            { id: 'sp_gross', name: 'Groß', org: 'IDSt' },
+            { id: 'sp_kamper', name: 'Kamper', org: 'BayLfSt' },
+            { id: 'sp_kuehl', name: 'Kühl', org: 'Gress' },
+            { id: 'sp_mueller', name: 'Müller', org: 'StBK Nbg' },
+            { id: 'sp_clemens', name: 'Clemens', org: 'Mod.' },
+            { id: 'sp_publikum', name: 'Publikum', org: '' }
+          ]
+        },
+        {
+          id: 'BP',
+          tabLabel: 'BP',
+          title: '16:45 Betriebsprüfung',
+          defaultPatroneTab: 'steuer',
+          speakers: [
+            { id: 'sp_eilenbrock', name: 'Eilenbrock', org: 'AUDIPY' },
+            { id: 'sp_hartl', name: 'Hartl', org: 'FA MUC' },
+            { id: 'sp_heckmeier', name: 'Heckmeier', org: 'Infineon' },
+            { id: 'sp_noescher', name: 'Nöscher', org: 'StBK MUC' },
+            { id: 'sp_clemens', name: 'Clemens', org: 'Mod.' },
+            { id: 'sp_publikum', name: 'Publikum', org: '' }
+          ]
+        },
+        {
+          id: 'E-Rech',
+          tabLabel: 'E-Rech',
+          title: '17:40 E-Rechnung',
+          defaultPatroneTab: 'steuer',
+          speakers: [
+            { id: 'sp_harms', name: 'Harms', org: 'Bitkom' },
+            { id: 'sp_herold', name: 'Herold', org: 'LEONI' },
+            { id: 'sp_clemens', name: 'Clemens', org: 'Mod.' },
+            { id: 'sp_publikum', name: 'Publikum', org: '' }
+          ]
+        }
+      ];
+
+      const DEFAULT_PATRONEN = {
+        wertung: {
+          label: 'Wertung',
+          items: ['Goldkorn', 'Reibung', 'Nebelkerze', 'Eingeständnis', 'Praxisfremd', 'ImpulsBuch']
+        },
+        ki: {
+          label: 'KI & Praxis',
+          items: ['Cloud vs. Lokal', 'Halluzination', 'Kosten / ROI', 'Personal', 'Mensch führt', 'Umschifft']
+        },
+        steuer: {
+          label: 'Steuer & Regie',
+          items: ['GoBD / Doku', 'Haftung / Risiko', 'Datenschutz', 'Frist / 2027+', 'Zahl / Statistik', 'Pause / Cut']
+        }
+      };
+
+      const PATRONE_TAB_ORDER = ['wertung', 'ki', 'steuer'];
+
+      /* =======================================================================
+         ANWENDUNGSZUSTAND & LOCALSTORAGE-PERSISTENZ
+         ======================================================================= */
+      function createDefaultState() {
+        return {
+          rotated: false,
+          activeBlock: 'Start',
+          activeSpeakerId: '',
+          activeSpeakerLabel: '',
+          entries: [], // Append-only Funklog
+          jokers: ['', '', '', '', '', ''],
+          customSpeakers: {}, // { speakerId: { name, org } }
+          customPatronen: {}  // { "tabId:index": "Neues Label" }
+        };
+      }
+
+      let state = loadState();
+      let currentPatroneTab = getBlockById(state.activeBlock).defaultPatroneTab;
+
+      function loadState() {
+        const base = createDefaultState();
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return base;
+
+          return {
+            rotated: Boolean(parsed.rotated),
+            activeBlock: BLOCKS.some(b => b.id === parsed.activeBlock) ? parsed.activeBlock : base.activeBlock,
+            activeSpeakerId: typeof parsed.activeSpeakerId === 'string' ? parsed.activeSpeakerId : '',
+            activeSpeakerLabel: typeof parsed.activeSpeakerLabel === 'string' ? parsed.activeSpeakerLabel : '',
+            entries: Array.isArray(parsed.entries) ? parsed.entries : [],
+            jokers: Array.isArray(parsed.jokers) && parsed.jokers.length === 6
+              ? parsed.jokers.map(v => (typeof v === 'string' ? v : ''))
+              : base.jokers,
+            customSpeakers: parsed.customSpeakers && typeof parsed.customSpeakers === 'object' ? parsed.customSpeakers : {},
+            customPatronen: parsed.customPatronen && typeof parsed.customPatronen === 'object' ? parsed.customPatronen : {}
+          };
+        } catch (err) {
+          return base;
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Falls Speicher voll oder blockiert, App laeuft trotzdem stabil weiter
+        }
+      }
+
+      /* =======================================================================
+         HILFSFUNKTIONEN (Zeit, Haptik, Buttons, Text-Formatierung)
+         ======================================================================= */
+      function getBlockById(id) {
+        return BLOCKS.find(b => b.id === id) || BLOCKS[0];
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function formatTimeHMS(date) {
+        return pad2(date.getHours()) + ':' + pad2(date.getMinutes()) + ':' + pad2(date.getSeconds());
+      }
+
+      function formatDateYMD(date) {
+        return date.getFullYear() + pad2(date.getMonth() + 1) + pad2(date.getDate());
+      }
+
+      function formatDateGerman(date) {
+        return pad2(date.getDate()) + '.' + pad2(date.getMonth() + 1) + '.' + date.getFullYear();
+      }
+
+      function getSpeakerInfo(speakerDef) {
+        const custom = state.customSpeakers[speakerDef.id];
+        if (custom && typeof custom.name === 'string') {
+          return {
+            id: speakerDef.id,
+            name: custom.name,
+            org: typeof custom.org === 'string' ? custom.org : ''
+          };
+        }
+        return speakerDef;
+      }
+
+      function formatSpeakerLabel(info) {
+        return info.org ? info.name + ' (' + info.org + ')' : info.name;
+      }
+
+      function parseSpeakerInput(rawText) {
+        const cleaned = rawText.trim();
+        const match = cleaned.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+        if (match) {
+          return { name: match[1].trim(), org: match[2].trim() };
+        }
+        return { name: cleaned, org: '' };
+      }
+
+      function getPatroneLabel(tabId, idx) {
+        const key = tabId + ':' + idx;
+        if (typeof state.customPatronen[key] === 'string' && state.customPatronen[key].trim() !== '') {
+          return state.customPatronen[key];
+        }
+        return DEFAULT_PATRONEN[tabId].items[idx];
+      }
+
+      function vibrateQuiet(ms) {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(ms);
+          }
+        } catch (err) {
+          // Ignorieren, falls Browser Vibration blockiert
+        }
+      }
+
+      function flashButton(el) {
+        if (!el) return;
+        el.classList.remove('flash-stamp');
+        // Reflow erzwingen, damit Animation bei schnellen Klicks neu startet
+        void el.offsetWidth;
+        el.classList.add('flash-stamp');
+        setTimeout(() => el.classList.remove('flash-stamp'), 260);
+      }
+
+      /**
+       * Einheitliche, zuverlaessige Trennung von kurzem Tipp und langem Druck (550ms)
+       * Funktioniert identisch per Touch (Android) und Maus (Desktop).
+       */
+      function bindTapAndLongPress(el, onTap, onLongPress) {
+        let timer = null;
+        let longPressed = false;
+        let cancelled = false;
+        let startX = 0;
+        let startY = 0;
+        let activePointerId = null;
+
+        el.addEventListener('contextmenu', function (e) {
+          e.preventDefault();
+        });
+
+        el.addEventListener('pointerdown', function (e) {
+          if (e.button && e.button !== 0) return;
+          activePointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          longPressed = false;
+          cancelled = false;
+          el.classList.add('is-pressing');
+
+          if (typeof onLongPress === 'function') {
+            timer = setTimeout(function () {
+              timer = null;
+              if (cancelled) return;
+              longPressed = true;
+              el.classList.remove('is-pressing');
+              vibrateQuiet(25);
+              onLongPress(el);
+            }, LONG_PRESS_MS);
+          }
+        });
+
+        el.addEventListener('pointermove', function (e) {
+          if (activePointerId !== e.pointerId) return;
+          const dx = Math.abs(e.clientX - startX);
+          const dy = Math.abs(e.clientY - startY);
+          if (dx > 14 || dy > 14) {
+            cancelled = true;
+            el.classList.remove('is-pressing');
+            if (timer) {
+              clearTimeout(timer);
+              timer = null;
+            }
+          }
+        });
+
+        function finishPointer(e, isCancel) {
+          if (activePointerId !== e.pointerId) return;
+          activePointerId = null;
+          el.classList.remove('is-pressing');
+          if (timer) {
+            clearTimeout(timer);
+            timer = null;
+          }
+          if (!isCancel && !cancelled && !longPressed && typeof onTap === 'function') {
+            vibrateQuiet(10);
+            onTap(el);
+          }
+        }
+
+        el.addEventListener('pointerup', function (e) { finishPointer(e, false); });
+        el.addEventListener('pointercancel', function (e) { finishPointer(e, true); });
+      }
+
+      /* =======================================================================
+         FUNKLOG: APPEND-ONLY SCHREIBEN & DARSTELLUNG
+         ======================================================================= */
+      function appendLog(type, text, speakerOverride) {
+        const now = new Date();
+        const speakerLabel = typeof speakerOverride === 'string'
+          ? speakerOverride
+          : (state.activeSpeakerLabel || '—');
+
+        const entry = {
+          ts: now.toISOString(),
+          time: formatTimeHMS(now),
+          block: state.activeBlock,
+          speaker: speakerLabel,
+          type: type,
+          text: text
+        };
+
+        state.entries.push(entry);
+        saveState();
+        renderLogs(true);
+      }
+
+      function createLogRowElement(entry, isFullView) {
+        const row = document.createElement('div');
+        row.className = isFullView ? 'export-log-item' : 'log-row';
+
+        const timeEl = document.createElement('span');
+        timeEl.className = 'log-time';
+        timeEl.textContent = entry.time;
+
+        const sep1 = document.createElement('span');
+        sep1.className = 'log-sep';
+        sep1.textContent = '|';
+
+        row.appendChild(timeEl);
+        row.appendChild(sep1);
+
+        if (entry.type === 'speaker') {
+          const spEl = document.createElement('span');
+          spEl.className = 'log-speaker-switch';
+          const arrow = document.createElement('span');
+          arrow.className = 'log-arrow';
+          arrow.textContent = '▶';
+          spEl.appendChild(arrow);
+          spEl.appendChild(document.createTextNode(entry.speaker));
+          row.appendChild(spEl);
+        } else {
+          const spEl = document.createElement('span');
+          spEl.className = 'log-speaker';
+          spEl.textContent = entry.speaker || '—';
+
+          const sep2 = document.createElement('span');
+          sep2.className = 'log-sep';
+          sep2.textContent = '|';
+
+          const txtEl = document.createElement('span');
+          txtEl.className = 'log-text' + (entry.type === 'joker' ? ' is-joker' : '') + (isFullView ? ' log-row-wrap' : '');
+          txtEl.textContent = entry.type === 'joker' ? '# ' + entry.text : entry.text;
+
+          row.appendChild(spEl);
+          row.appendChild(sep2);
+          row.appendChild(txtEl);
+        }
+
+        return row;
+      }
+
+      /* =======================================================================
+         DOM-REFERENZEN
+         ======================================================================= */
+      const elStage = document.getElementById('app-stage');
+      const elBtnRotate = document.getElementById('btn-rotate');
+      const elBlockTabs = document.getElementById('block-tabs');
+      const elLogCountBadge = document.getElementById('log-count-badge');
+      const elMainLogList = document.getElementById('main-log-list');
+      const elBlockMetaTitle = document.getElementById('block-meta-title');
+      const elSpeakerGrid = document.getElementById('speaker-grid');
+      const elJokerGrid = document.getElementById('joker-grid');
+
+      // Patronen Overlay
+      const elPatronenOverlay = document.getElementById('patronen-overlay');
+      const elPatroneTabs = document.getElementById('patrone-tabs');
+      const elPatroneGrid = document.getElementById('patrone-grid');
+
+      // Interne Tastatur Overlay
+      const elKbOverlay = document.getElementById('kb-overlay');
+      const elKbTitle = document.getElementById('kb-title');
+      const elKbDisplay = document.getElementById('kb-display');
+      const elKbRows = document.getElementById('kb-rows');
+      const elBtnKbClearSlot = document.getElementById('btn-kb-clear-slot');
+
+      // Export Overlay
+      const elExportOverlay = document.getElementById('export-overlay');
+      const elExportCount = document.getElementById('export-count');
+      const elExportLogList = document.getElementById('export-log-list');
+      const elClearConfirmBox = document.getElementById('clear-confirm-box');
+      const elExportUtils = document.getElementById('export-utils');
+
+      /* =======================================================================
+         RENDERING: HAUPTANSICHT
+         ======================================================================= */
+      function renderRotation() {
+        elStage.classList.toggle('rotated-180', state.rotated);
+        elBtnRotate.classList.toggle('is-active', state.rotated);
+      }
+
+      function renderBlockTabs() {
+        elBlockTabs.innerHTML = '';
+        BLOCKS.forEach(function (block) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'block-tab' + (state.activeBlock === block.id ? ' is-active' : '');
+          btn.textContent = block.tabLabel;
+          btn.addEventListener('click', function () {
+            if (state.activeBlock === block.id) return;
+            state.activeBlock = block.id;
+            // Vorbelegung des Patronen-Magazins aktualisieren (schreibt NICHTS ins Log)
+            currentPatroneTab = block.defaultPatroneTab;
+            saveState();
+            renderBlockTabs();
+            renderSpeakers();
+          });
+          elBlockTabs.appendChild(btn);
+        });
+      }
+
+      function renderLogs(scrollToBottom) {
+        const count = state.entries.length;
+        elLogCountBadge.textContent = String(count);
+        elExportCount.textContent = count + (count === 1 ? ' Eintrag' : ' Einträge');
+
+        // Haupt-Funklog
+        elMainLogList.innerHTML = '';
+        if (count === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'log-empty';
+          empty.textContent = 'halloTalk bereit · Sprecher oder Joker tippen';
+          elMainLogList.appendChild(empty);
+        } else {
+          state.entries.forEach(function (entry) {
+            elMainLogList.appendChild(createLogRowElement(entry, false));
+          });
+        }
+
+        if (scrollToBottom) {
+          elMainLogList.scrollTop = elMainLogList.scrollHeight;
+        }
+
+        // Export-Ansicht aktualisieren, falls geoeffnet
+        if (elExportOverlay.classList.contains('is-open')) {
+          renderExportLogList(scrollToBottom);
+        }
+      }
+
+      function renderExportLogList(scrollToBottom) {
+        elExportLogList.innerHTML = '';
+        if (state.entries.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'log-empty';
+          empty.textContent = 'Noch keine Einträge im Funkprotokoll.';
+          elExportLogList.appendChild(empty);
+        } else {
+          state.entries.forEach(function (entry) {
+            elExportLogList.appendChild(createLogRowElement(entry, true));
+          });
+        }
+        if (scrollToBottom) {
+          elExportLogList.scrollTop = elExportLogList.scrollHeight;
+        }
+      }
+
+      function renderSpeakers() {
+        const block = getBlockById(state.activeBlock);
+        elBlockMetaTitle.textContent = block.title;
+        elSpeakerGrid.innerHTML = '';
+        elSpeakerGrid.classList.toggle('cols-2', block.speakers.length === 4);
+
+        block.speakers.forEach(function (spDef) {
+          const info = getSpeakerInfo(spDef);
+          const fullLabel = formatSpeakerLabel(info);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'speaker-btn' + (state.activeSpeakerId === info.id ? ' is-active' : '');
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'speaker-name';
+          nameSpan.textContent = info.name;
+          btn.appendChild(nameSpan);
+
+          if (info.org) {
+            const orgSpan = document.createElement('span');
+            orgSpan.className = 'speaker-org';
+            orgSpan.textContent = info.org;
+            btn.appendChild(orgSpan);
+          }
+
+          bindTapAndLongPress(
+            btn,
+            // Kurzer Tipp: Sprecher aktivieren & sofort Sprecherwechsel loggen
+            function () {
+              state.activeSpeakerId = info.id;
+              state.activeSpeakerLabel = fullLabel;
+              saveState();
+              renderSpeakers();
+              appendLog('speaker', fullLabel, fullLabel);
+              // Aktiven Knopf ruhig aufleuchten lassen
+              const activeEl = elSpeakerGrid.querySelector('.speaker-btn.is-active');
+              flashButton(activeEl);
+            },
+            // Langer Druck: Sprecher-Button umbenennen (Stempel-Prinzip)
+            function () {
+              openKeyboard({
+                title: 'Sprecher umbenennen',
+                initialText: fullLabel,
+                placeholder: 'Name (Institution)',
+                showClearSlot: false,
+                onConfirm: function (newText) {
+                  const trimmed = newText.trim();
+                  if (!trimmed) return;
+                  const parsed = parseSpeakerInput(trimmed);
+                  state.customSpeakers[info.id] = parsed;
+                  if (state.activeSpeakerId === info.id) {
+                    state.activeSpeakerLabel = formatSpeakerLabel(parsed);
+                  }
+                  saveState();
+                  renderSpeakers();
+                }
+              });
+            }
+          );
+
+          elSpeakerGrid.appendChild(btn);
+        });
+      }
+
+      function renderJokers() {
+        elJokerGrid.innerHTML = '';
+
+        state.jokers.forEach(function (jokerText, idx) {
+          const isFilled = jokerText.trim() !== '';
+          const slotNumber = idx + 1;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'joker-btn ' + (isFilled ? 'is-filled' : 'is-empty');
+
+          if (isFilled) {
+            const hash = document.createElement('span');
+            hash.className = 'joker-hash';
+            hash.textContent = '#';
+            btn.appendChild(hash);
+
+            const num = document.createElement('span');
+            num.className = 'joker-slot-num';
+            num.textContent = String(slotNumber);
+            btn.appendChild(num);
+
+            const lbl = document.createElement('span');
+            lbl.className = 'joker-label';
+            lbl.textContent = jokerText;
+            btn.appendChild(lbl);
+          } else {
+            const emptyLbl = document.createElement('span');
+            emptyLbl.className = 'joker-empty-label';
+            emptyLbl.textContent = '+ Joker ' + slotNumber;
+            btn.appendChild(emptyLbl);
+          }
+
+          bindTapAndLongPress(
+            btn,
+            // Kurzer Tipp
+            function () {
+              if (!isFilled) {
+                // Leerer Joker -> interne Tastatur oeffnen, speichern & sofort erstmals stempeln
+                openKeyboard({
+                  title: 'Joker ' + slotNumber + ' belegen',
+                  initialText: '',
+                  placeholder: 'Roter Faden / Schlagwort …',
+                  showClearSlot: false,
+                  onConfirm: function (text) {
+                    const clean = text.trim();
+                    if (!clean) return;
+                    state.jokers[idx] = clean;
+                    saveState();
+                    renderJokers();
+                    appendLog('joker', clean);
+                    const updatedBtn = elJokerGrid.children[idx];
+                    flashButton(updatedBtn);
+                  }
+                });
+              } else {
+                // Belegter Joker -> sofort lautlos stempeln
+                appendLog('joker', jokerText);
+                flashButton(btn);
+              }
+            },
+            // Langer Druck
+            function () {
+              if (!isFilled) {
+                // Auch bei langem Druck auf leeren Platz einfach belegen
+                openKeyboard({
+                  title: 'Joker ' + slotNumber + ' belegen',
+                  initialText: '',
+                  placeholder: 'Roter Faden / Schlagwort …',
+                  showClearSlot: false,
+                  onConfirm: function (text) {
+                    const clean = text.trim();
+                    if (!clean) return;
+                    state.jokers[idx] = clean;
+                    saveState();
+                    renderJokers();
+                    appendLog('joker', clean);
+                  }
+                });
+                return;
+              }
+              // Belegter Joker -> umbenennen oder freigeben (alte Log-Zeilen unberuehrt!)
+              openKeyboard({
+                title: 'Joker ' + slotNumber + ' ändern',
+                initialText: jokerText,
+                placeholder: 'Neues Schlagwort …',
+                showClearSlot: true,
+                onClearSlot: function () {
+                  state.jokers[idx] = '';
+                  saveState();
+                  renderJokers();
+                },
+                onConfirm: function (text) {
+                  const clean = text.trim();
+                  state.jokers[idx] = clean;
+                  saveState();
+                  renderJokers();
+                }
+              });
+            }
+          );
+
+          elJokerGrid.appendChild(btn);
+        });
+      }
+
+      /* =======================================================================
+         PATRONEN-OVERLAY (Aufklapp-Schicht)
+         ======================================================================= */
+      function openPatronenOverlay() {
+        renderPatronenOverlay();
+        elPatronenOverlay.classList.add('is-open');
+        elPatronenOverlay.setAttribute('aria-hidden', 'false');
+      }
+
+      function closePatronenOverlay() {
+        elPatronenOverlay.classList.remove('is-open');
+        elPatronenOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function renderPatronenOverlay() {
+        // Reiter
+        elPatroneTabs.innerHTML = '';
+        PATRONE_TAB_ORDER.forEach(function (tabId) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'patrone-tab' + (currentPatroneTab === tabId ? ' is-active' : '');
+          btn.textContent = DEFAULT_PATRONEN[tabId].label;
+          btn.addEventListener('click', function () {
+            currentPatroneTab = tabId;
+            renderPatronenOverlay();
+          });
+          elPatroneTabs.appendChild(btn);
+        });
+
+        // 6 Patronen-Kacheln (3x2)
+        elPatroneGrid.innerHTML = '';
+        const items = DEFAULT_PATRONEN[currentPatroneTab].items;
+        items.forEach(function (_, idx) {
+          const label = getPatroneLabel(currentPatroneTab, idx);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'patrone-btn';
+          btn.textContent = label;
+
+          bindTapAndLongPress(
+            btn,
+            // Kurzer Tipp -> stempelt sofort & schliesst Patronen-Overlay
+            function () {
+              appendLog('patrone', label);
+              closePatronenOverlay();
+              flashButton(document.getElementById('btn-patronen'));
+            },
+            // Langer Druck -> umbenennen via interner Tastatur
+            function () {
+              const tabKey = currentPatroneTab;
+              openKeyboard({
+                title: 'Patrone umbenennen',
+                initialText: label,
+                placeholder: 'Neues Patronen-Label …',
+                showClearSlot: false,
+                onConfirm: function (newText) {
+                  const clean = newText.trim();
+                  if (!clean) return;
+                  state.customPatronen[tabKey + ':' + idx] = clean;
+                  saveState();
+                  renderPatronenOverlay();
+                }
+              });
+            }
+          );
+
+          elPatroneGrid.appendChild(btn);
+        });
+      }
+
+      /* =======================================================================
+         INTERNE 180°-SICHERE MINI-TASTATUR (QWERTZ, kein <input>)
+         ======================================================================= */
+      const KB_LAYOUT = [
+        { type: 'num', keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'] },
+        { type: 'alpha', keys: ['q', 'w', 'e', 'r', 't', 'z', 'u', 'i', 'o', 'p', 'ü'] },
+        { type: 'alpha', keys: ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'ö', 'ä'] },
+        { type: 'mix', keys: ['SHIFT', 'y', 'x', 'c', 'v', 'b', 'n', 'm', 'ß', 'BACK'] },
+        { type: 'bottom', keys: ['-', '/', 'SPACE', '.', '?'] }
+      ];
+
+      let kbSession = {
+        isOpen: false,
+        buffer: '',
+        placeholder: '',
+        shift: true,
+        onConfirm: null,
+        onClearSlot: null
+      };
+
+      function openKeyboard(opts) {
+        kbSession.isOpen = true;
+        kbSession.buffer = typeof opts.initialText === 'string' ? opts.initialText : '';
+        kbSession.placeholder = opts.placeholder || 'Stichwort eingeben …';
+        // Shift automatisch aktiv bei leerem Feld, sonst klein
+        kbSession.shift = kbSession.buffer.length === 0;
+        kbSession.onConfirm = opts.onConfirm || null;
+        kbSession.onClearSlot = opts.onClearSlot || null;
+
+        elKbTitle.textContent = opts.title || 'Freie Notiz';
+        elBtnKbClearSlot.classList.toggle('is-visible', Boolean(opts.showClearSlot));
+
+        renderKbDisplay();
+        renderKbKeys();
+
+        elKbOverlay.classList.add('is-open');
+        elKbOverlay.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeKeyboard() {
+        kbSession.isOpen = false;
+        elKbOverlay.classList.remove('is-open');
+        elKbOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function renderKbDisplay() {
+        elKbDisplay.innerHTML = '';
+        if (kbSession.buffer.length === 0) {
+          const ph = document.createElement('span');
+          ph.className = 'kb-placeholder';
+          ph.textContent = kbSession.placeholder;
+          elKbDisplay.appendChild(ph);
+        } else {
+          elKbDisplay.appendChild(document.createTextNode(kbSession.buffer));
+        }
+        const cursor = document.createElement('span');
+        cursor.className = 'kb-cursor';
+        elKbDisplay.appendChild(cursor);
+      }
+
+      function kbInsertChar(ch) {
+        if (kbSession.buffer.length >= 120) return;
+        let out = ch;
+        if (kbSession.shift && ch !== 'ß' && /^[a-zäöü]$/.test(ch)) {
+          out = ch.toUpperCase();
+          kbSession.shift = false;
+        }
+        kbSession.buffer += out;
+        renderKbDisplay();
+        renderKbKeys();
+      }
+
+      function kbBackspace() {
+        if (kbSession.buffer.length === 0) return;
+        kbSession.buffer = kbSession.buffer.slice(0, -1);
+        if (kbSession.buffer.length === 0) {
+          kbSession.shift = true;
+        }
+        renderKbDisplay();
+        renderKbKeys();
+      }
+
+      function kbConfirm() {
+        const text = kbSession.buffer;
+        const cb = kbSession.onConfirm;
+        closeKeyboard();
+        if (typeof cb === 'function') {
+          cb(text);
+        }
+      }
+
+      function renderKbKeys() {
+        elKbRows.innerHTML = '';
+
+        KB_LAYOUT.forEach(function (rowDef) {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'kb-row';
+
+          rowDef.keys.forEach(function (keyCode) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'kb-key';
+
+            if (rowDef.type === 'num') {
+              btn.classList.add('is-num');
+              btn.textContent = keyCode;
+              btn.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                vibrateQuiet(8);
+                kbInsertChar(keyCode);
+              });
+            } else if (keyCode === 'SHIFT') {
+              btn.classList.add('is-fn', 'w-shift');
+              if (kbSession.shift) btn.classList.add('is-shift-active');
+              btn.textContent = '⇧';
+              btn.setAttribute('aria-label', 'Umschalt');
+              btn.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                vibrateQuiet(8);
+                kbSession.shift = !kbSession.shift;
+                renderKbKeys();
+              });
+            } else if (keyCode === 'BACK') {
+              btn.classList.add('is-fn', 'w-back');
+              btn.textContent = '⌫';
+              btn.setAttribute('aria-label', 'Löschen');
+
+              // Unterstuetzt sowohl Einzeltipp als auch Halten fuer schnelles Loeschen
+              let repeatTimer = null;
+              let repeatInterval = null;
+              const stopRepeat = function () {
+                if (repeatTimer) { clearTimeout(repeatTimer); repeatTimer = null; }
+                if (repeatInterval) { clearInterval(repeatInterval); repeatInterval = null; }
+              };
+
+              btn.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                vibrateQuiet(8);
+                kbBackspace();
+                stopRepeat();
+                repeatTimer = setTimeout(function () {
+                  repeatInterval = setInterval(kbBackspace, 65);
+                }, 380);
+              });
+              btn.addEventListener('pointerup', stopRepeat);
+              btn.addEventListener('pointercancel', stopRepeat);
+              btn.addEventListener('pointerleave', stopRepeat);
+            } else if (keyCode === 'SPACE') {
+              btn.classList.add('is-fn', 'w-space');
+              btn.textContent = 'Leertaste';
+              btn.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                vibrateQuiet(8);
+                kbInsertChar(' ');
+              });
+            } else {
+              const isLetter = /^[a-zäöü]$/.test(keyCode);
+              btn.textContent = (isLetter && kbSession.shift) ? keyCode.toUpperCase() : keyCode;
+              if (rowDef.type === 'bottom') {
+                btn.classList.add('is-fn');
+              }
+              btn.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                vibrateQuiet(8);
+                kbInsertChar(keyCode);
+              });
+            }
+
+            rowEl.appendChild(btn);
+          });
+
+          elKbRows.appendChild(rowEl);
+        });
+      }
+
+      // Physische PC-Tastatur unterstuetzen (nur wenn interne Tastatur geoeffnet ist)
+      window.addEventListener('keydown', function (e) {
+        if (!kbSession.isOpen) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeKeyboard();
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          kbConfirm();
+          return;
+        }
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          kbBackspace();
+          return;
+        }
+        if (e.key.length === 1) {
+          e.preventDefault();
+          if (kbSession.buffer.length < 120) {
+            kbSession.buffer += e.key;
+            if (kbSession.shift && /[A-Za-zÄÖÜäöüß]/.test(e.key)) {
+              kbSession.shift = false;
+            }
+            renderKbDisplay();
+            renderKbKeys();
+          }
+        }
+      });
+
+      /* =======================================================================
+         EXPORT & PROTOKOLL-OVERLAY
+         ======================================================================= */
+      function openExportOverlay() {
+        hideClearConfirm();
+        elExportOverlay.classList.add('is-open');
+        elExportOverlay.setAttribute('aria-hidden', 'false');
+        renderExportLogList(true);
+      }
+
+      function closeExportOverlay() {
+        hideClearConfirm();
+        elExportOverlay.classList.remove('is-open');
+        elExportOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function showClearConfirm() {
+        elExportUtils.style.display = 'none';
+        elClearConfirmBox.classList.add('is-open');
+      }
+
+      function hideClearConfirm() {
+        elClearConfirmBox.classList.remove('is-open');
+        elExportUtils.style.display = 'grid';
+      }
+
+      function buildPlainTextExport() {
+        const today = formatDateGerman(new Date());
+        const lines = [
+          'halloTalk – Funkprotokoll',
+          'IHK Tax Talk München · ' + today,
+          '----------------------------------------'
+        ];
+        state.entries.forEach(function (entry) {
+          if (entry.type === 'speaker') {
+            lines.push(entry.time + ' | [' + entry.block + '] ▶ ' + entry.speaker);
+          } else {
+            const prefix = entry.type === 'joker' ? '# ' : '';
+            lines.push(entry.time + ' | ' + (entry.speaker || '—') + ' | ' + prefix + entry.text);
+          }
+        });
+        return lines.join('\n');
+      }
+
+      function buildJsonlExport() {
+        return state.entries.map(function (entry) {
+          return JSON.stringify({
+            ts: entry.ts,
+            time: entry.time,
+            block: entry.block,
+            speaker: entry.speaker,
+            type: entry.type,
+            text: entry.text
+          });
+        }).join('\n');
+      }
+
+      /**
+       * Zuverlaessiges Kopieren in die Zwischenablage ohne Android-Tastatur-Popup
+       * und kompatibel mit iFrame-Umgebungen (readonly textarea + execCommand).
+       */
+      function copyTextReliable(text, onDone) {
+        let copied = false;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
+        } catch (err) {
+          copied = false;
+        }
+
+        if (copied) {
+          if (typeof onDone === 'function') onDone(true);
+          return;
+        }
+
+        // Fallback ueber Clipboard API, falls vorhanden
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(
+            function () { if (typeof onDone === 'function') onDone(true); },
+            function () { if (typeof onDone === 'function') onDone(false); }
+          );
+        } else {
+          if (typeof onDone === 'function') onDone(false);
+        }
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        try {
+          const blob = new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function showInlineButtonStatus(btn, tempLabel) {
+        const original = btn.dataset.origLabel || btn.textContent;
+        btn.dataset.origLabel = original;
+        btn.textContent = tempLabel;
+        btn.classList.add('is-done');
+        if (btn._statusTimer) clearTimeout(btn._statusTimer);
+        btn._statusTimer = setTimeout(function () {
+          btn.textContent = original;
+          btn.classList.remove('is-done');
+        }, 1500);
+      }
+
+      /* =======================================================================
+         EVENT-VERDRAHTUNG
+         ======================================================================= */
+      // 180-Grad-Drehung
+      elBtnRotate.addEventListener('click', function () {
+        state.rotated = !state.rotated;
+        saveState();
+        renderRotation();
+      });
+
+      // Funklog Scroll-Buttons (Hauptansicht)
+      document.getElementById('btn-log-up').addEventListener('click', function () {
+        elMainLogList.scrollTop = Math.max(0, elMainLogList.scrollTop - 52);
+      });
+      document.getElementById('btn-log-down').addEventListener('click', function () {
+        elMainLogList.scrollTop += 52;
+      });
+
+      // Fusszeile: Folie (Ein-Klick-Anker)
+      document.getElementById('btn-folie').addEventListener('click', function () {
+        vibrateQuiet(10);
+        appendLog('folie', 'Folie geknipst');
+        flashButton(this);
+      });
+
+      // Fusszeile: Patronen
+      document.getElementById('btn-patronen').addEventListener('click', function () {
+        openPatronenOverlay();
+      });
+
+      // Fusszeile: Tastatur (freie Notiz)
+      document.getElementById('btn-tastatur').addEventListener('click', function () {
+        openKeyboard({
+          title: 'Freie Notiz',
+          initialText: '',
+          placeholder: 'Kurzes Funk-Stichwort …',
+          showClearSlot: false,
+          onConfirm: function (text) {
+            const clean = text.trim();
+            if (!clean) return;
+            appendLog('note', clean);
+            flashButton(document.getElementById('btn-tastatur'));
+          }
+        });
+      });
+
+      // Patronen schliessen
+      document.getElementById('patronen-backdrop').addEventListener('click', closePatronenOverlay);
+      document.getElementById('btn-patronen-cancel').addEventListener('click', closePatronenOverlay);
+
+      // Interne Tastatur Aktionen
+      document.getElementById('kb-backdrop').addEventListener('click', closeKeyboard);
+      document.getElementById('btn-kb-cancel').addEventListener('click', closeKeyboard);
+      document.getElementById('btn-kb-ok').addEventListener('click', kbConfirm);
+      document.getElementById('btn-kb-wipe').addEventListener('click', function () {
+        kbSession.buffer = '';
+        kbSession.shift = true;
+        renderKbDisplay();
+        renderKbKeys();
+      });
+      elBtnKbClearSlot.addEventListener('click', function () {
+        const cb = kbSession.onClearSlot;
+        closeKeyboard();
+        if (typeof cb === 'function') cb();
+      });
+
+      // Export-Overlay oeffnen/schliessen & scrollen
+      document.getElementById('btn-open-log').addEventListener('click', openExportOverlay);
+      document.getElementById('btn-export-close').addEventListener('click', closeExportOverlay);
+      document.getElementById('btn-export-up').addEventListener('click', function () {
+        elExportLogList.scrollTop = Math.max(0, elExportLogList.scrollTop - 120);
+      });
+      document.getElementById('btn-export-down').addEventListener('click', function () {
+        elExportLogList.scrollTop += 120;
+      });
+
+      // Export-Aktionen
+      document.getElementById('btn-copy-txt').addEventListener('click', function () {
+        const btn = this;
+        copyTextReliable(buildPlainTextExport(), function (ok) {
+          showInlineButtonStatus(btn, ok ? 'Kopiert ✓' : 'Nicht kopiert');
+        });
+      });
+
+      document.getElementById('btn-copy-jsonl').addEventListener('click', function () {
+        const btn = this;
+        copyTextReliable(buildJsonlExport(), function (ok) {
+          showInlineButtonStatus(btn, ok ? 'Kopiert ✓' : 'Nicht kopiert');
+        });
+      });
+
+      document.getElementById('btn-dl-jsonl').addEventListener('click', function () {
+        const name = 'halloTalk_IHK-Tax-Talk_' + formatDateYMD(new Date()) + '.jsonl';
+        const ok = triggerDownload(name, buildJsonlExport(), 'application/x-ndjson;charset=utf-8');
+        showInlineButtonStatus(this, ok ? 'Geladen ✓' : 'Fehler');
+      });
+
+      document.getElementById('btn-dl-txt').addEventListener('click', function () {
+        const name = 'halloTalk_IHK-Tax-Talk_' + formatDateYMD(new Date()) + '.txt';
+        const ok = triggerDownload(name, buildPlainTextExport(), 'text/plain;charset=utf-8');
+        showInlineButtonStatus(this, ok ? 'Geladen ✓' : 'Fehler');
+      });
+
+      // Letzten Eintrag entfernen
+      document.getElementById('btn-undo-last').addEventListener('click', function () {
+        if (state.entries.length === 0) return;
+        state.entries.pop();
+        saveState();
+        renderLogs(true);
+        showInlineButtonStatus(this, 'Entfernt ✓');
+      });
+
+      // Protokoll leeren (zweistufig ohne confirm())
+      document.getElementById('btn-clear-ask').addEventListener('click', function () {
+        if (state.entries.length === 0) return;
+        showClearConfirm();
+      });
+      document.getElementById('btn-clear-cancel').addEventListener('click', hideClearConfirm);
+      document.getElementById('btn-clear-ok').addEventListener('click', function () {
+        state.entries = [];
+        saveState();
+        hideClearConfirm();
+        renderLogs(true);
+      });
+
+      /* =======================================================================
+         INITIALISIERUNG
+         ======================================================================= */
+      renderRotation();
+      renderBlockTabs();
+      renderSpeakers();
+      renderJokers();
+      renderLogs(true);
+    })();
+  </script>
+</body>
+</html>
