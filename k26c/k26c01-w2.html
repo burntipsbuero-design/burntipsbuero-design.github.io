@@ -3,194 +3,282 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praxis-Nachschau: KI-Prüfung, Haftung und E-Rechnung - burn.tips</title>
+  <meta name="description" content="Kostenfrei, ca. 45 Minuten, unverbindliche Praxis-Nachschau für Unternehmer und Steuerberatung. Anmeldung ohne Konto direkt per E-Mail oder SMS.">
   <meta name="robots" content="noindex, nofollow">
-  <title>Praxis-Nachschau: IHK Tax Talk – Anmeldung (k26c01-w2)</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f4f6f9;
       --card: #ffffff;
-      --text: #1c232b;
-      --muted: #52606d;
-      --line: #dde3ea;
-      --accent: #0b57d0;
-      --accent-hover: #0842a0;
-      --accent-soft: #eef4ff;
-      --ok-bg: #eef7f1;
-      --ok-text: #1b5e36;
-      --ok-line: #c7e5d2;
-      --radius: 10px;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d8dee6;
+      --border-soft: #e5e7eb;
+      --accent: #0056d2;
+      --accent-hover: #0044a8;
+      --accent-soft: #eff6ff;
+      --accent-ring: #2563eb;
+      --radius: 12px;
+      --radius-sm: 10px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
-      padding: 20px 14px 44px;
+      padding: 24px 16px 48px;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    main {
-      max-width: 680px;
+    .wrap {
+      max-width: 720px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
     .card {
       background: var(--card);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius);
-      padding: 24px 22px;
-      margin-bottom: 16px;
+      padding: 24px 24px 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .badge {
+    .kicker {
       display: inline-block;
-      font-size: 12.5px;
+      font-size: 0.875rem;
       font-weight: 600;
-      padding: 4px 10px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border: 1px solid var(--ok-line);
-    }
-
-    .badge-id {
-      background: #f0f2f5;
-      color: var(--muted);
-      border-color: var(--line);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-weight: 500;
+      margin-bottom: 12px;
     }
 
     h1 {
-      margin: 0 0 8px;
-      font-size: 1.5rem;
+      margin: 0 0 10px;
+      font-size: 1.55rem;
       line-height: 1.25;
       letter-spacing: -0.01em;
     }
 
-    .meta {
-      margin: 0 0 16px;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
     h2 {
-      margin: 0 0 12px;
-      font-size: 1.12rem;
+      margin: 0 0 8px;
+      font-size: 1.25rem;
       line-height: 1.3;
+      letter-spacing: -0.01em;
     }
 
-    p { margin: 0 0 12px; }
-    p:last-child { margin-bottom: 0; }
+    p {
+      margin: 0 0 12px;
+    }
 
-    .points {
+    .muted {
+      color: var(--muted);
+    }
+
+    .topics {
       margin: 14px 0 0;
       padding-left: 20px;
     }
 
-    .points li { margin-bottom: 8px; }
-    .points li:last-child { margin-bottom: 0; }
-
-    .slot-list {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 18px;
+    .topics li {
+      margin-bottom: 10px;
     }
 
-    .slot {
+    .topics li:last-child {
+      margin-bottom: 0;
+    }
+
+    fieldset {
+      border: 0;
+      margin: 16px 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .option-card {
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 13px 14px;
-      border: 1.5px solid var(--line);
-      border-radius: 8px;
+      padding: 15px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
       cursor: pointer;
-      transition: border-color 0.15s, background-color 0.15s;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .slot:hover {
-      border-color: #9bbcf0;
-      background: #fafcff;
+    .option-card:hover {
+      border-color: #93c5fd;
     }
 
-    .slot:has(input:checked) {
-      border-color: var(--accent);
+    .option-card.is-selected {
+      border-color: var(--accent-ring);
       background: var(--accent-soft);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.12);
     }
 
-    .slot input[type="radio"] {
-      margin-top: 4px;
+    .option-card:focus-within {
+      outline: 2px solid var(--accent-ring);
+      outline-offset: 2px;
+    }
+
+    .option-card input[type="radio"],
+    .time-tile input[type="radio"] {
+      margin: 3px 0 0;
+      width: 18px;
+      height: 18px;
       accent-color: var(--accent);
-      transform: scale(1.15);
       flex-shrink: 0;
+      cursor: pointer;
     }
 
-    .slot-title {
+    .option-title {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
+      margin-bottom: 2px;
     }
 
-    .slot-sub {
+    .option-sub {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
-    .field { margin-bottom: 16px; }
-
-    label.field-label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
+    /* Gruppierter Donnerstags-Block mit vier flachen Radiobuttons */
+    .thursday-box {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px 16px;
+      background: #ffffff;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .opt {
+    .thursday-box.is-selected {
+      border-color: var(--accent-ring);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.12);
+    }
+
+    .thursday-header {
+      margin-bottom: 12px;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .time-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .time-tile input[type="radio"] {
+      margin: 0;
+    }
+
+    .time-tile:hover {
+      border-color: #60a5fa;
+    }
+
+    .time-tile.is-selected {
+      border-color: var(--accent);
+      background: #dbeafe;
+      color: #003a91;
+    }
+
+    .time-tile:focus-within {
+      outline: 2px solid var(--accent-ring);
+      outline-offset: 2px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .opt-tag {
       font-weight: 400;
       color: var(--muted);
     }
 
-    input[type="text"],
-    textarea {
+    .field input[type="text"],
+    .field textarea {
       width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #c7d1dc;
-      border-radius: 7px;
+      padding: 11px 13px;
       font: inherit;
       font-size: 0.96rem;
       color: var(--text);
       background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    input[type="text"]:focus,
-    textarea:focus {
-      outline: 2px solid rgba(11, 87, 208, 0.22);
-      border-color: var(--accent);
-    }
-
-    textarea {
-      min-height: 78px;
+    .field textarea {
+      min-height: 82px;
       resize: vertical;
+    }
+
+    .field input[type="text"]:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent-ring);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
 
     .actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
       margin-top: 18px;
     }
 
@@ -198,16 +286,21 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 13px 16px;
+      min-height: 48px;
+      padding: 11px 16px;
       border-radius: 8px;
       font: inherit;
-      font-size: 0.98rem;
       font-weight: 600;
-      cursor: pointer;
-      border: 1.5px solid transparent;
+      font-size: 0.98rem;
       text-decoration: none;
-      transition: background-color 0.15s, border-color 0.15s;
+      cursor: pointer;
+      border: 1.5px solid var(--accent);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent-ring);
+      outline-offset: 2px;
     }
 
     .btn-primary {
@@ -215,515 +308,483 @@
       color: #ffffff;
     }
 
-    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
 
     .btn-secondary {
       background: #ffffff;
       color: var(--accent);
-      border-color: var(--accent);
     }
 
-    .btn-secondary:hover { background: var(--accent-soft); }
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
 
-    .btn-row-sub {
+    .card-foot {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.88rem;
       color: var(--muted);
     }
 
     .link-btn {
       background: none;
-      border: none;
-      padding: 0;
-      color: var(--muted);
+      border: 0;
+      padding: 4px 2px;
       font: inherit;
+      color: var(--muted);
       text-decoration: underline;
       cursor: pointer;
     }
 
-    .link-btn:hover { color: var(--text); }
+    .link-btn:hover {
+      color: var(--text);
+    }
 
-    /* Fangnetz-Box für Firmen-Webmail oder Desktop ohne SMS-App */
+    /* Webmail- und Desktop-Fangnetz */
     .fallback {
-      display: none;
-      margin-top: 18px;
-      padding: 16px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid #bfdbfe;
       border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-    }
-
-    .fallback.visible { display: block; }
-
-    .fallback-status {
+      background: #f8fbff;
       font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--ok-text);
-      margin-bottom: 10px;
     }
 
-    .fallback-target {
-      font-size: 0.9rem;
-      color: #334155;
-      font-weight: 600;
+    .fallback[hidden] {
+      display: none;
     }
 
-    .fallback-preview {
-      margin: 10px 0 12px;
+    .fallback pre {
+      margin: 10px 0;
       padding: 10px 12px;
       background: #ffffff;
-      border: 1px solid var(--line);
+      border: 1px solid var(--border-soft);
       border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.86rem;
       white-space: pre-wrap;
       word-break: break-word;
-      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.45;
     }
 
-    /* RTL-Schutz gegen Sammelbots (im Quelltext rückwärts, fürs Auge vorwärts) */
-    .rtl-mask {
-      unicode-bidi: bidi-override;
-      direction: rtl;
-      display: inline-block;
-    }
-
-    .contact-line {
+    .fallback-actions {
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 8px 0;
-      font-size: 0.98rem;
-    }
-
-    .contact-label {
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .contact-value {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-    }
-
-    .contact-value:hover { text-decoration: underline; }
-
-    .copy-icon-btn {
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 28px;
-      padding: 0;
-      background: #ffffff;
-      border: 1px solid #c7d1dc;
-      border-radius: 5px;
-      color: #475569;
-      cursor: pointer;
-      vertical-align: middle;
     }
 
-    .copy-icon-btn:hover {
-      border-color: var(--accent);
+    .btn-small {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: #ffffff;
       color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
       background: var(--accent-soft);
     }
 
-    .copy-feedback {
-      font-size: 0.83rem;
-      color: var(--ok-text);
+    /* Visitenkarten-Block & RTL-Bot-Schutz */
+    .vcard-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .vcard-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rtl-protect {
+      direction: rtl;
+      unicode-bidi: bidi-override;
       font-weight: 600;
+      color: var(--text);
     }
 
-    .privacy {
-      font-size: 0.92rem;
-      color: var(--muted);
+    .seals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
     }
 
-    .privacy strong { color: var(--text); }
+    .seal {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
 
-    footer {
-      text-align: center;
+    .legal {
       font-size: 0.86rem;
       color: var(--muted);
-      padding: 6px 8px;
     }
 
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
+    .legal p {
+      margin-bottom: 8px;
     }
 
-    footer a:hover { text-decoration: underline; }
+    .legal p:last-child {
+      margin-bottom: 0;
+    }
 
-    @media (max-width: 540px) {
-      .card { padding: 18px 16px; }
-      .actions { grid-template-columns: 1fr; }
-      h1 { font-size: 1.32rem; }
+    @media (max-width: 600px) {
+      body {
+        padding: 14px 10px 36px;
+      }
+
+      .card {
+        padding: 18px 16px;
+      }
+
+      .time-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .vcard-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-
-    <!-- Kopfbereich -->
-    <section class="card">
-      <div class="badge-row">
-        <span class="badge">Cookie-frei · Tracking-frei · Ohne Datenbank</span>
-        <span class="badge badge-id">k26c01-w2</span>
-      </div>
-
-      <h1>Praxis-Nachschau: IHK Tax Talk</h1>
-      <p class="meta">Kostenfrei · ca. 45 Minuten · unverbindliche Praxis-Nachschau</p>
-
-      <p>
-        Am 26. November 2026 lieferte der IHK Tax Talk in München eine erfreulich nüchterne Bestandsaufnahme zwischen Finanzverwaltung, Kammern, Konzernen und Mittelstand. In diesem kompakten Online-Format greife ich die wichtigsten Impulse für <strong>Unternehmer, Mittelstand und Steuerberatung</strong> auf – ohne Verkaufsdruck, mit Raum für Ihre Fragen.
+  <main class="wrap">
+    <section class="card" aria-labelledby="page-title">
+      <div class="kicker">Kostenfrei · ca. 45 Minuten · unverbindliche Praxis-Nachschau</div>
+      <h1 id="page-title">KI-Nutzung, Betriebsprüfung und E-Rechnung im Alltag</h1>
+      <p class="muted">
+        Kompakte Einordnung aus der Praxis für Unternehmer und Steuerberatung: ruhig, direkt und ohne Folien-Marathon.
       </p>
-
-      <ul class="points">
-        <li><strong>Haftung &amp; Prüfen:</strong> Warum KI vorne beschleunigt, aber den Engpass nach hinten verlagert.</li>
-        <li><strong>Zwei-Klassen-Betriebsprüfung?</strong> Vier KI-Prüfkriterien der Finanzverwaltung und was KMU jetzt beachten sollten.</li>
+      <ul class="topics">
+        <li><strong>Menschliche Haftung bei KI-Nutzung:</strong> Wo das Werkzeug entlastet und warum die Verantwortung am Ende klar beim Menschen bleibt.</li>
+        <li><strong>Konzern-Theorie gegen KMU-Wirklichkeit:</strong> Welche Prüfkriterien im Mittelstand tatsächlich zählen und wie Sie pragmatisch vorbereitet bleiben.</li>
         <li><strong>E-Rechnung in der Praxis:</strong> Warum XML erst die halbe Miete ist und es auf die Leistungsbeschreibung ankommt.</li>
       </ul>
     </section>
 
-    <!-- Schlanke Anmeldung -->
-    <section class="card">
-      <h2>Unverbindliche Anmeldung</h2>
-      <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 14px;">
+    <section class="card" aria-labelledby="anmeldung-title">
+      <h2 id="anmeldung-title">Unverbindliche Anmeldung</h2>
+      <p class="muted">
         Wählen Sie Ihren Wunschtermin und senden Sie Ihre Anmeldung direkt per E-Mail oder SMS ab. Den Zugangslink erhalten Sie rechtzeitig vor dem Termin über denselben Weg.
       </p>
 
-      <form id="regForm" onsubmit="return false;">
-        <div class="slot-list" role="radiogroup" aria-label="Terminwahl">
-          <label class="slot">
-            <input type="radio" name="termin" value="Sa., 12.12.2026 – 10:00 Uhr" checked>
+      <form id="reg-form" novalidate>
+        <fieldset>
+          <legend class="sr-only">Wunschtermin auswählen</legend>
+
+          <label class="option-card" for="t-dec12">
+            <input type="radio" id="t-dec12" name="termin" value="Samstag, 12.12.2026 · 10:00 Uhr">
             <span>
-              <span class="slot-title">Samstag, 12.12.2026 · 10:00 Uhr</span>
-              <span class="slot-sub">ca. 45 Min. · entspannte Wochenend-Runde nach dem 10. des Monats</span>
+              <span class="option-title">Samstag, 12.12.2026 · 10:00 Uhr</span>
+              <span class="option-sub">ca. 45 Min. · entspannte Wochenend-Runde nach dem 10. des Monats</span>
             </span>
           </label>
 
-          <label class="slot">
-            <input type="radio" name="termin" value="Fr., 18.12.2026 – 15:00 Uhr">
+          <label class="option-card" for="t-dec18">
+            <input type="radio" id="t-dec18" name="termin" value="Freitag, 18.12.2026 · 15:00 Uhr">
             <span>
-              <span class="slot-title">Freitag, 18.12.2026 · 15:00 Uhr</span>
-              <span class="slot-sub">ca. 45 Min. · kompakter Wochenausklang vor den Feiertagen</span>
+              <span class="option-title">Freitag, 18.12.2026 · 15:00 Uhr</span>
+              <span class="option-sub">ca. 45 Min. · kompakter Wochenausklang vor den Feiertagen</span>
             </span>
           </label>
 
-          <label class="slot">
-            <input type="radio" name="termin" value="Do., 14.01.2027 – Uhrzeit nach Umfrage (Bitte um Info)">
-            <span>
-              <span class="slot-title">Donnerstag, 14.01.2027 · Uhrzeit nach Umfrage</span>
-              <span class="slot-sub">Die Startzeit (08:00 / 12:30 / 16:30 / 19:00 Uhr) wird aktuell abgestimmt – ich informiere Sie nach Festlegung.</span>
-            </span>
-          </label>
+          <div class="thursday-box" id="thursday-box" role="group" aria-labelledby="thu-title" aria-describedby="thu-note">
+            <div class="thursday-header">
+              <span class="option-title" id="thu-title">Donnerstag, 14.01.2027 · Wunschzeit nach Umfrage</span>
+              <span class="option-sub" id="thu-note">Wunschzeit bis 16.12.2026 wählen (LinkedIn-Umfrage endet am 15.12.2026): Ich informiere Sie direkt nach Festlegung.</span>
+            </div>
+
+            <div class="time-grid">
+              <label class="time-tile" for="t-jan14-0800">
+                <input type="radio" id="t-jan14-0800" name="termin" value="Donnerstag, 14.01.2027 (Wunschzeit 08:00 Uhr)" data-group="thursday">
+                <span><span class="sr-only">Donnerstag, 14.01.2027, Wunschzeit </span>08:00 Uhr</span>
+              </label>
+
+              <label class="time-tile" for="t-jan14-1230">
+                <input type="radio" id="t-jan14-1230" name="termin" value="Donnerstag, 14.01.2027 (Wunschzeit 12:30 Uhr)" data-group="thursday">
+                <span><span class="sr-only">Donnerstag, 14.01.2027, Wunschzeit </span>12:30 Uhr</span>
+              </label>
+
+              <label class="time-tile" for="t-jan14-1630">
+                <input type="radio" id="t-jan14-1630" name="termin" value="Donnerstag, 14.01.2027 (Wunschzeit 16:30 Uhr)" data-group="thursday" checked>
+                <span><span class="sr-only">Donnerstag, 14.01.2027, Wunschzeit </span>16:30 Uhr</span>
+              </label>
+
+              <label class="time-tile" for="t-jan14-1900">
+                <input type="radio" id="t-jan14-1900" name="termin" value="Donnerstag, 14.01.2027 (Wunschzeit 19:00 Uhr)" data-group="thursday">
+                <span><span class="sr-only">Donnerstag, 14.01.2027, Wunschzeit </span>19:00 Uhr</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="ergaenzung">Meine Ergänzung: <span class="opt-tag">(optional)</span></label>
+          <input type="text" id="ergaenzung" name="ergaenzung" placeholder="z. B. Name, Unternehmen oder Kanzlei" autocomplete="organization">
         </div>
 
         <div class="field">
-          <label class="field-label" for="note">Meine Ergänzung: <span class="opt">(optional)</span></label>
-          <input type="text" id="note" placeholder="z. B. Name, Unternehmen/Kanzlei oder Wunschzeit für den 14.01.">
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="question">Ich bitte um Antwort auf diese Frage: <span class="opt">(optional)</span></label>
-          <textarea id="question" placeholder="Optional: Ihr konkretes Praxisthema oder eine Frage vorab"></textarea>
+          <label for="frage">Ich bitte um Antwort auf diese Frage: <span class="opt-tag">(optional)</span></label>
+          <textarea id="frage" name="frage" placeholder="Optional: Ihr konkretes Praxisthema oder eine Frage vorab"></textarea>
         </div>
 
         <div class="actions">
-          <button type="button" class="btn btn-primary" id="btnMail">Per E-Mail anmelden</button>
-          <button type="button" class="btn btn-secondary" id="btnSms">Per SMS anmelden</button>
+          <button type="button" class="btn btn-primary" id="btn-email">Per E-Mail anmelden</button>
+          <button type="button" class="btn btn-secondary" id="btn-sms">Per SMS anmelden</button>
         </div>
 
-        <div class="btn-row-sub">
+        <div class="card-foot">
           <span>Kein Konto, kein Passwort, keine Pflichtfelder.</span>
-          <button type="button" class="link-btn" id="btnReset">Eingaben zurücksetzen</button>
+          <button type="reset" class="link-btn" id="btn-reset">Eingaben zurücksetzen</button>
+        </div>
+
+        <div class="fallback" id="fallback-box" hidden aria-live="polite">
+          <strong id="fallback-title">Falls sich Ihr Programm nicht automatisch öffnet (z. B. Firmen-Webmail):</strong>
+          <p class="muted" id="fallback-target" style="margin: 6px 0 0;"></p>
+          <pre id="fallback-text"></pre>
+          <div class="fallback-actions">
+            <button type="button" class="btn-small" id="btn-copy-text">Anmeldetext kopieren</button>
+            <button type="button" class="btn-small" id="btn-copy-target">Empfänger kopieren</button>
+            <span class="muted" id="copy-feedback" role="status"></span>
+          </div>
         </div>
       </form>
-
-      <!-- Fangnetz für Firmen-Webmail oder Desktop ohne SMS-App -->
-      <div class="fallback" id="fallbackBox" aria-live="polite">
-        <div class="fallback-status" id="fallbackStatus"></div>
-        <div class="fallback-target" id="fallbackTarget"></div>
-        <div class="fallback-preview" id="fallbackPreview"></div>
-        <button type="button" class="btn btn-secondary" style="padding: 9px 14px; font-size: 0.9rem;" id="btnCopyAll">Text erneut kopieren</button>
-      </div>
     </section>
 
-    <!-- Direkter Kontakt (Visitenkarten-Format mit RTL-Schutz) -->
-    <section class="card">
-      <h2>Direktkontakt für Anmeldung &amp; Rückfragen</h2>
-      <div class="contact-line">
-        <span class="contact-label">E-Mail:</span>
-        <a class="contact-value rtl-mask" id="directMailLink" href="#">spit.nrub@liam</a>
-        <button type="button" class="copy-icon-btn" id="copyMailBtn" title="E-Mail-Adresse kopieren" aria-label="E-Mail-Adresse kopieren"></button>
-        <span class="copy-feedback" id="copyMailMsg"></span>
+    <section class="card" aria-labelledby="kontakt-title">
+      <div class="vcard-grid">
+        <div>
+          <h2 id="kontakt-title" style="margin-bottom: 4px;">Joseph Gaßner</h2>
+          <p class="muted" style="margin-bottom: 8px;">Lösungs-Designer · Burn.tips UG (haftungsbeschränkt)</p>
+          <p style="margin-bottom: 4px;">
+            E-Mail: <span class="rtl-protect" data-rtl="1">spit.nrub@liam</span>
+          </p>
+          <p style="margin-bottom: 0;">
+            Mobil / SMS: <span class="rtl-protect" data-rtl="1">90853092 151 94+</span>
+          </p>
+        </div>
+        <div class="vcard-links">
+          <button type="button" class="btn-small" id="vcard-mail">Direkt mailen</button>
+          <button type="button" class="btn-small" id="vcard-sms">Direkt simsen</button>
+        </div>
       </div>
-      <div class="contact-line">
-        <span class="contact-label">Mobil / SMS:</span>
-        <a class="contact-value rtl-mask" id="directSmsLink" href="#">9085 309 2151 94+</a>
-        <button type="button" class="copy-icon-btn" id="copySmsBtn" title="Mobilnummer kopieren" aria-label="Mobilnummer kopieren"></button>
-        <span class="copy-feedback" id="copySmsMsg"></span>
+
+      <div class="seals" aria-label="Datenschutz-Merkmale">
+        <span class="seal">Cookie-frei</span>
+        <span class="seal">Tracking-frei</span>
+        <span class="seal">Datenbank-frei</span>
+      </div>
+
+      <div class="legal">
+        <p>
+          <strong>Datenschutz zur Anmeldung:</strong> Diese Seite speichert keine Eingaben und überträgt nichts an Dritte. Erst wenn Sie selbst Ihre E-Mail oder SMS absenden, gehen Ihre Angaben direkt bei mir ein. Temporäre Anmeldelisten werden nach Beginn der jeweiligen Praxis-Nachschau wieder gelöscht.
+        </p>
+        <p>
+          <strong>Impressum (Angaben gemäß § 5 DDG):</strong> Burn.tips UG (haftungsbeschränkt), vertreten durch Geschäftsführer Joseph Gaßner, Lena-Christ-Str. 10 1/2, 84416 Taufkirchen (Vils), USt-IdNr.: DE424204181.
+        </p>
       </div>
     </section>
-
-    <!-- Datenschutz & Transparenz -->
-    <section class="card privacy">
-      <h2>Datenschutz &amp; Transparenz</h2>
-      <p><strong>Ohne Cookies, Tracker oder Datenbanken.</strong></p>
-      <p>
-        Diese Webseite selbst speichert nichts – Ihre Eingaben bleiben ausschließlich lokal in Ihrem Browser und werden über kein Webformular an einen Server gesendet. Erst durch Ihren Klick öffnen sich Ihr eigenes E-Mail-Programm oder Ihre SMS-App.
-      </p>
-      <p>
-        Ihre Anmeldung halte ich mit den von Ihnen freigegebenen Angaben ausschließlich für den Versand des Zugangslinks fest; die temporäre Webinar-Verwaltung wird mit Beginn des Webinars gelöscht. Es erfolgt keinerlei Recherche auf Basis dieser Angaben, und es wird keine Kundendatenbank angelegt.
-      </p>
-      <p>
-        Wenn Sie eine Frage zur Beantwortung eintragen, melde ich mich über den gewählten Weg zurück. Dabei gelten naturgemäß die üblichen Rahmenbedingungen des jeweiligen Kanals (Mobilfunk-SMS bzw. ordnungsgemäße Archivierung geschäftlicher E-Mails) – eine Datenbank entsteht daraus nicht.
-      </p>
-    </section>
-
-    <footer>
-      Unabhängige Praxis-Nachschau von Joseph Gaßner · Burn.tips UG (haftungsbeschränkt) · keine offizielle Veranstaltung der IHK.<br>
-      <a href="https://burn.tips/" target="_blank" rel="noopener">Startseite &amp; Impressum (burn.tips)</a>
-    </footer>
-
   </main>
 
   <script>
     (function () {
-      var CODE = 'k26c01-w2';
-      var MAIL_REV = 'spit.nrub@liam';
-      var PHONE_REV = '9085 309 2151 94+';
+      'use strict';
 
-      function rev(s) {
-        return s.split('').reverse().join('');
-      }
+      var rev = function (str) {
+        return str.split('').reverse().join('');
+      };
 
-      function getMail() {
-        return rev(MAIL_REV);
-      }
+      var getMail = function () {
+        return rev('spit.nrub@liam');
+      };
 
-      function getPhoneDisplay() {
-        return rev(PHONE_REV);
-      }
+      var getPhoneDisplay = function () {
+        return rev('90853092 151 94+');
+      };
 
-      function getPhoneDial() {
-        return rev(PHONE_REV).replace(/\s+/g, '');
-      }
+      var getPhoneUri = function () {
+        return rev('9085309215194+');
+      };
 
-      var COPY_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+      var form = document.getElementById('reg-form');
+      var radios = form.querySelectorAll('input[name="termin"]');
+      var thursdayBox = document.getElementById('thursday-box');
+      var ergInput = document.getElementById('ergaenzung');
+      var frageInput = document.getElementById('frage');
+      var fallbackBox = document.getElementById('fallback-box');
+      var fallbackTitle = document.getElementById('fallback-title');
+      var fallbackTarget = document.getElementById('fallback-target');
+      var fallbackText = document.getElementById('fallback-text');
+      var copyFeedback = document.getElementById('copy-feedback');
 
-      var directMailLink = document.getElementById('directMailLink');
-      var directSmsLink = document.getElementById('directSmsLink');
-      var copyMailBtn = document.getElementById('copyMailBtn');
-      var copySmsBtn = document.getElementById('copySmsBtn');
-      var copyMailMsg = document.getElementById('copyMailMsg');
-      var copySmsMsg = document.getElementById('copySmsMsg');
+      var currentTarget = '';
+      var currentPayload = '';
 
-      copyMailBtn.innerHTML = COPY_SVG;
-      copySmsBtn.innerHTML = COPY_SVG;
-
-      /* Direkt-Links erst beim Klick auflösen, damit im DOM kein mailto:/sms: liegt */
-      directMailLink.addEventListener('click', function (e) {
-        e.preventDefault();
-        window.location.href = 'mailto:' + getMail() + '?subject=' + encodeURIComponent('Anmeldung ' + CODE);
-      });
-
-      directSmsLink.addEventListener('click', function (e) {
-        e.preventDefault();
-        window.location.href = 'sms:' + getPhoneDial();
-      });
-
-      /* Manuelles Markieren + Strg+C bei RTL-Elementen lautlos vorwärts drehen */
-      document.addEventListener('copy', function (e) {
-        var sel = window.getSelection();
-        if (!sel || sel.isCollapsed || !e.clipboardData) return;
-
-        var text = sel.toString();
-        var changed = false;
-
-        var aNode = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
-        var fNode = sel.focusNode && (sel.focusNode.nodeType === 1 ? sel.focusNode : sel.focusNode.parentElement);
-
-        if (aNode && fNode && aNode.closest && fNode.closest) {
-          var aMask = aNode.closest('.rtl-mask');
-          var fMask = fNode.closest('.rtl-mask');
-          if (aMask && aMask === fMask) {
-            text = rev(text);
-            changed = true;
+      function syncSelectionUI() {
+        var thursdayActive = false;
+        radios.forEach(function (radio) {
+          var parentLabel = radio.closest('label');
+          if (parentLabel) {
+            parentLabel.classList.toggle('is-selected', radio.checked);
           }
-        }
-
-        if (!changed) {
-          if (text.indexOf(MAIL_REV) !== -1) {
-            text = text.split(MAIL_REV).join(getMail());
-            changed = true;
+          if (radio.checked && radio.dataset.group === 'thursday') {
+            thursdayActive = true;
           }
-          if (text.indexOf(PHONE_REV) !== -1) {
-            text = text.split(PHONE_REV).join(getPhoneDisplay());
-            changed = true;
-          }
-        }
-
-        if (changed) {
-          e.preventDefault();
-          e.clipboardData.setData('text/plain', text);
-        }
-      });
-
-      function copyText(text, onDone) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            if (onDone) onDone(true);
-          }, function () {
-            fallbackCopy(text, onDone);
-          });
-        } else {
-          fallbackCopy(text, onDone);
-        }
-      }
-
-      function fallbackCopy(text, onDone) {
-        try {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          var ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          if (onDone) onDone(ok);
-        } catch (err) {
-          if (onDone) onDone(false);
-        }
-      }
-
-      function flashMsg(el, text) {
-        el.textContent = text;
-        clearTimeout(el._t);
-        el._t = setTimeout(function () { el.textContent = ''; }, 2400);
-      }
-
-      copyMailBtn.addEventListener('click', function () {
-        copyText(getMail(), function (ok) {
-          flashMsg(copyMailMsg, ok ? 'Kopiert' : 'Bitte markieren');
         });
-      });
-
-      copySmsBtn.addEventListener('click', function () {
-        copyText(getPhoneDisplay(), function (ok) {
-          flashMsg(copySmsMsg, ok ? 'Kopiert' : 'Bitte markieren');
-        });
-      });
-
-      function getFormData() {
-        var checked = document.querySelector('input[name="termin"]:checked');
-        return {
-          termin: checked ? checked.value : 'Sa., 12.12.2026 – 10:00 Uhr',
-          note: document.getElementById('note').value.trim(),
-          question: document.getElementById('question').value.trim()
-        };
+        thursdayBox.classList.toggle('is-selected', thursdayActive);
       }
 
-      function buildMessage(data, isSms) {
+      function getSelectedTermin() {
+        var checked = form.querySelector('input[name="termin"]:checked');
+        return checked ? checked.value : 'Donnerstag, 14.01.2027 (Wunschzeit 16:30 Uhr)';
+      }
+
+      function buildMessage(channel) {
+        var termin = getSelectedTermin();
+        var erg = ergInput.value.trim();
+        var frage = frageInput.value.trim();
         var lines = [];
-        if (isSms) {
-          lines.push('[' + CODE + '] Anmeldung Praxis-Nachschau IHK Tax Talk');
-          lines.push('Termin: ' + data.termin);
-        } else {
+
+        if (channel === 'email') {
           lines.push('Guten Tag Herr Gaßner,');
           lines.push('');
-          lines.push('ich melde mich unverbindlich zur Praxis-Nachschau (IHK Tax Talk) an:');
-          lines.push('Termin: ' + data.termin);
-        }
-        if (data.note) {
-          lines.push('Meine Ergänzung: ' + data.note);
-        }
-        if (data.question) {
-          lines.push('Bitte um Antwort auf diese Frage: ' + data.question);
-        }
-        if (!isSms) {
+          lines.push('ich melde mich unverbindlich zur Praxis-Nachschau an:');
+          lines.push('Wunschtermin: ' + termin);
+          if (erg) {
+            lines.push('Ergänzung: ' + erg);
+          }
+          if (frage) {
+            lines.push('Frage vorab: ' + frage);
+          }
           lines.push('');
-          lines.push('Kennung: ' + CODE);
+          lines.push('Kennung: k26c01-w2');
+          lines.push('Viele Grüße');
+        } else {
+          lines.push('Anmeldung Praxis-Nachschau (k26c01-w2):');
+          lines.push('Termin: ' + termin);
+          if (erg) {
+            lines.push('Ergänzung: ' + erg);
+          }
+          if (frage) {
+            lines.push('Frage: ' + frage);
+          }
         }
         return lines.join('\n');
       }
 
-      var lastCopyPayload = '';
-      var fallbackBox = document.getElementById('fallbackBox');
-      var fallbackStatus = document.getElementById('fallbackStatus');
-      var fallbackTarget = document.getElementById('fallbackTarget');
-      var fallbackPreview = document.getElementById('fallbackPreview');
-
-      function showFallback(targetLabel, targetRev, subject, body, copied) {
-        fallbackBox.classList.add('visible');
-        fallbackStatus.textContent = copied
-          ? 'Der fertige Text liegt bereits in Ihrer Zwischenablage (falls sich auf Firmenrechnern kein Programm automatisch öffnet).'
-          : 'Falls sich auf Ihrem Gerät kein Programm automatisch öffnet, kopieren Sie einfach den Text unten:';
-
-        fallbackTarget.textContent = '';
-        fallbackTarget.appendChild(document.createTextNode(targetLabel + ': '));
-        var masked = document.createElement('span');
-        masked.className = 'rtl-mask';
-        masked.textContent = targetRev;
-        fallbackTarget.appendChild(masked);
-        if (subject) {
-          fallbackTarget.appendChild(document.createTextNode('  ·  Betreff: ' + subject));
-        }
-
-        fallbackPreview.textContent = body;
-        lastCopyPayload = subject ? ('Betreff: ' + subject + '\n\n' + body) : body;
-        fallbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      function showFallback(mode, target, subject, body) {
+        currentTarget = target;
+        currentPayload = subject ? ('Betreff: ' + subject + '\n\n' + body) : body;
+        fallbackTitle.textContent = mode === 'email'
+          ? 'Fangnetz für Firmen-Webmail (falls sich kein E-Mail-Programm öffnet):'
+          : 'Fangnetz für Desktop oder SMS (falls sich keine SMS-App öffnet):';
+        fallbackTarget.textContent = (mode === 'email' ? 'Empfänger: ' : 'SMS-Nummer: ') + target;
+        fallbackText.textContent = currentPayload;
+        copyFeedback.textContent = '';
+        fallbackBox.hidden = false;
       }
 
-      document.getElementById('btnMail').addEventListener('click', function () {
-        var data = getFormData();
-        var subject = 'Anmeldung ' + CODE + ' (' + data.termin + ')';
-        var body = buildMessage(data, false);
-        var mailto = 'mailto:' + getMail() + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      function copyString(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyFeedback.textContent = label + ' kopiert.';
+          }).catch(function () {
+            copyFeedback.textContent = 'Bitte manuell markieren und kopieren.';
+          });
+        } else {
+          copyFeedback.textContent = 'Bitte manuell markieren und kopieren.';
+        }
+      }
 
-        copyText(body, function (ok) {
-          showFallback('Empfänger', MAIL_REV, subject, body, ok);
-        });
-        window.location.href = mailto;
+      radios.forEach(function (radio) {
+        radio.addEventListener('change', syncSelectionUI);
       });
 
-      document.getElementById('btnSms').addEventListener('click', function () {
-        var data = getFormData();
-        var body = buildMessage(data, true);
-        var isApple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
-        var sep = isApple ? '&body=' : '?body=';
-        var smsUrl = 'sms:' + getPhoneDial() + sep + encodeURIComponent(body);
-
-        copyText(body, function (ok) {
-          showFallback('SMS-Nummer', PHONE_REV, '', body, ok);
-        });
-        window.location.href = smsUrl;
+      document.getElementById('btn-email').addEventListener('click', function () {
+        var mail = getMail();
+        var subject = 'Anmeldung Praxis-Nachschau: ' + getSelectedTermin() + ' (k26c01-w2)';
+        var body = buildMessage('email');
+        showFallback('email', mail, subject, body);
+        window.location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       });
 
-      document.getElementById('btnCopyAll').addEventListener('click', function () {
-        var btn = this;
-        copyText(lastCopyPayload, function (ok) {
-          btn.textContent = ok ? 'Kopiert!' : 'Bitte oben markieren';
-          setTimeout(function () { btn.textContent = 'Text erneut kopieren'; }, 2200);
-        });
+      document.getElementById('btn-sms').addEventListener('click', function () {
+        var phoneUri = getPhoneUri();
+        var phoneDisp = getPhoneDisplay();
+        var body = buildMessage('sms');
+        showFallback('sms', phoneDisp, '', body);
+        window.location.href = 'sms:' + phoneUri + '?body=' + encodeURIComponent(body);
       });
 
-      document.getElementById('btnReset').addEventListener('click', function () {
-        document.getElementById('regForm').reset();
-        fallbackBox.classList.remove('visible');
+      document.getElementById('vcard-mail').addEventListener('click', function () {
+        var mail = getMail();
+        window.location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Rückfrage zu k26c01-w2');
       });
+
+      document.getElementById('vcard-sms').addEventListener('click', function () {
+        window.location.href = 'sms:' + getPhoneUri();
+      });
+
+      document.getElementById('btn-copy-text').addEventListener('click', function () {
+        copyString(currentPayload, 'Anmeldetext');
+      });
+
+      document.getElementById('btn-copy-target').addEventListener('click', function () {
+        copyString(currentTarget, 'Empfänger');
+      });
+
+      form.addEventListener('reset', function () {
+        setTimeout(function () {
+          syncSelectionUI();
+          fallbackBox.hidden = true;
+          copyFeedback.textContent = '';
+        }, 0);
+      });
+
+      /* Lautloses Zurückdrehen beim manuellen Kopieren der RTL-geschützten Kontaktdaten */
+      document.addEventListener('copy', function (event) {
+        var sel = window.getSelection();
+        if (!sel || sel.isCollapsed) {
+          return;
+        }
+        var anchor = sel.anchorNode && sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+        var focus = sel.focusNode && sel.focusNode.nodeType === 3 ? sel.focusNode.parentElement : sel.focusNode;
+        var rtlEl = (anchor && anchor.closest && anchor.closest('[data-rtl="1"]')) ||
+                    (focus && focus.closest && focus.closest('[data-rtl="1"]'));
+        if (rtlEl && event.clipboardData) {
+          var selectedText = sel.toString();
+          if (selectedText) {
+            event.preventDefault();
+            event.clipboardData.setData('text/plain', rev(selectedText));
+          }
+        }
+      });
+
+      syncSelectionUI();
     })();
   </script>
 </body>
