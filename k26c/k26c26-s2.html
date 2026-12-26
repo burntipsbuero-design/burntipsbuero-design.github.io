@@ -843,6 +843,482 @@
       margin-top: 8px;
     }
 
+
+    /* === Auftakt-Eintrag & Isolierter Themenblock (Vorabinfos / Spielplätze / PIN-Verwaltung) === */
+    .entry.start-entry {
+      border-color: #D5C5B0;
+      background: #FFFDF8;
+    }
+
+    .entry.start-entry::before {
+      background: #FFFDF8;
+      border: 3px solid var(--crimson);
+      box-shadow: 0 0 0 1px var(--crimson);
+    }
+
+    .topic-wrap {
+      margin-top: 16px;
+      border: 1px dashed var(--slot-border);
+      background: var(--paper-bg);
+      border-radius: 4px;
+      padding: 15px 18px;
+    }
+
+    .topic-wrap.unlocked {
+      border-style: solid;
+      border-color: var(--unlocked-border);
+      background: #FFFDFB;
+    }
+
+    .topic-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topic-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .topic-kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    .topic-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .topic-head-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 5px;
+    }
+
+    .topic-locked-note {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+
+    .topic-pin-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .topic-demo-hint {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+      line-height: 1.5;
+    }
+
+    .topic-demo-hint code {
+      font-family: var(--font-mono);
+      background: #EFE8DB;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--ink);
+      font-size: 11.5px;
+    }
+
+    .topic-status {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .topic-status.visible { display: block; }
+    .topic-status.error { color: var(--crimson); }
+    .topic-status.ok { color: var(--ok); }
+
+    .topic-role-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--crimson-soft);
+      border: 1px solid #E3C7C9;
+      border-radius: 4px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .topic-role-badge {
+      display: inline-block;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    .topic-role-badge.read {
+      background: #665452;
+    }
+
+    .topic-role-badge.advisor {
+      background: var(--ok);
+    }
+
+    .topic-panel {
+      display: none;
+      background: var(--paper-bg);
+      border: 1px solid var(--slot-border);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    .topic-panel.open { display: block; }
+
+    .topic-panel h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--crimson);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .pin-tree-list {
+      list-style: none;
+      margin: 0 0 12px;
+      padding: 0;
+    }
+
+    .pin-tree-item {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+    }
+
+    .pin-tree-item.deactivated {
+      opacity: 0.68;
+      background: #F6F2EB;
+    }
+
+    .pin-tree-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .pin-tree-recipient {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .pin-tree-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pin-mode-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper-bg);
+      color: var(--ink);
+    }
+
+    .pin-mode-tag.write { background: var(--ok-bg); border-color: #B9DEC7; color: var(--ok); }
+    .pin-mode-tag.read { background: #EFE8DB; border-color: var(--slot-border); color: var(--ink-muted); }
+    .pin-mode-tag.deactivated { background: var(--crimson-soft); border-color: #DFC0C3; color: var(--crimson); }
+
+    .pin-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 120px 150px auto;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .pin-form-grid input,
+    .pin-form-grid select,
+    .notify-row select,
+    .notify-row input,
+    .playground-form textarea,
+    .playground-form select {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 6px 9px;
+      border: 1px solid var(--slot-border);
+      border-radius: 4px;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .notify-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 11px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .playground-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--slot-border);
+      border-radius: 4px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+    }
+
+    .playground-card.own-playground {
+      border-left-color: var(--crimson);
+      background: #FFFDFB;
+    }
+
+    .playground-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 6px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid #EFE8DB;
+      font-family: var(--font-sans);
+    }
+
+    .playground-owner {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .playground-badge {
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: var(--paper-bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+
+    .topic-entry {
+      padding: 8px 0;
+      border-bottom: 1px dashed #EAE2D3;
+    }
+
+    .topic-entry:last-of-type {
+      border-bottom: none;
+    }
+
+    .topic-entry-text {
+      font-size: 14.8px;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .topic-entry.struck .topic-entry-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+      opacity: 0.72;
+    }
+
+    .topic-footnote {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .topic-entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-family: var(--font-sans);
+    }
+
+    .link-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    .link-btn.ask-btn {
+      border-color: #DFC0C3;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    .ai-reply-box {
+      margin-top: 8px;
+      padding: 10px 13px;
+      background: #F6F1E7;
+      border-left: 3px solid var(--crimson);
+      border-radius: 3px;
+      font-family: var(--font-sans);
+      font-size: 12.8px;
+      color: var(--ink);
+    }
+
+    .ai-reply-head {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+      margin-bottom: 4px;
+    }
+
+    .escalate-bar {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .escalate-safety {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .escalated-badge {
+      display: inline-block;
+      background: var(--ok-bg);
+      border: 1px solid #B9DEC7;
+      color: var(--ok);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
+
+    .playground-form {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #EFE8DB;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: var(--font-sans);
+    }
+
+    .playground-form textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 58px;
+    }
+
+    .playground-form-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topic-details {
+      margin-top: 10px;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+
+    .topic-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--crimson);
+    }
+
+    .jsonl-log {
+      margin: 8px 0 0;
+      padding: 8px 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      max-height: 170px;
+      overflow-y: auto;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .spinout-box {
+      background: #FFFBF4;
+      border: 1px solid var(--crimson);
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-family: var(--font-sans);
+      font-size: 12.8px;
+      display: none;
+    }
+
+    .spinout-box.open { display: block; }
+
     /* === Responsive === */
     @media (max-width: 740px) {
       .mode-group {
@@ -876,7 +1352,8 @@
         margin-top: 8px;
       }
       .crown-grid,
-      .pitch-grid {
+      .pitch-grid,
+      .pin-form-grid {
         grid-template-columns: 1fr;
       }
       .sheet-footer {
@@ -891,7 +1368,13 @@
       }
       .control-bar,
       .author-trigger,
-      .modal-backdrop {
+      .modal-backdrop,
+      .topic-pin-row,
+      .topic-demo-hint,
+      .topic-entry-actions,
+      .playground-form,
+      .topic-panel,
+      .spinout-box {
         display: none !important;
       }
       .page-wrap {
@@ -993,7 +1476,7 @@
             </div>
 
             <div class="meta-key">Protokollstand</div>
-            <div class="meta-val">Fortschreibung nach 4 dokumentierten Kontakten (07.12.–11.12.2026) · Abschlussvermerk 14.12.2026</div>
+            <div class="meta-val">Seit Terminvereinbarung (04.12.2026) · 4 dokumentierte Kontakte (07.12.–11.12.2026) · Abschlussvermerk 14.12.2026</div>
 
             <div class="meta-key">Mandant</div>
             <div class="meta-val">
@@ -1063,12 +1546,142 @@
 
         <!-- === CHRONOLOGISCHE KONTAKTHISTORIE (FIKTIVE VERGANGENHEITSDATEN) === -->
         <section>
-          <h2>Chronologische Kontakthistorie <span class="sec-tag">07.12. – 14.12.2026</span></h2>
+          <h2>Chronologische Kontakthistorie <span class="sec-tag">04.12. – 14.12.2026</span></h2>
           <p style="font-size:14.5px; color:var(--ink-muted); margin-bottom:18px;">
             Alle Zeitangaben unten bilden den typisierten Ablauf eines realen Mandats mit fiktiven Kontaktzeiten in der Vergangenheit ab. Jeder neue Kontakt wurde nahtlos angehängt und hat die Gesamtzusammenfassung oben vollständig aktualisiert.
           </p>
 
           <div class="timeline">
+
+            <!-- Auftakt: Terminvereinbarung, 45-€-Zahlungsbestätigung & isolierter Themenblock -->
+            <article class="entry start-entry">
+              <div class="entry-head">
+                <h3 class="entry-title">Auftakt · Terminvereinbarung &amp; Zahlungsbestätigung</h3>
+                <div class="entry-meta">
+                  <span class="meta-pill">Fr, 04.12.2026 · 16:12 Uhr</span>
+                  <span class="meta-pill ok">45,00 € bestätigt (50 % vorab)</span>
+                </div>
+              </div>
+              <p>
+                <strong>Verbindliche Terminbuchung:</strong> Erstberatung per Videotelefonie vereinbart für <strong>Mo, 07.12.2026, 10:00–10:45 Uhr</strong> (45 Minuten). Eingang der vereinbarten ersten Hälfte des 50/50-Versprechens über <strong>45,00 €</strong> bestätigt (Referenz: <span class="fb-slot" data-key="zahlungs_ref" data-burn-id="k26c26-dd" data-w="sm" data-functional="Zahlungsreferenz / Buchungscode"></span>).
+              </p>
+              <p style="margin-bottom:0; font-size:14px; color:var(--ink-muted);">
+                <em>Startpunkt des Gesamtwerks:</em> Ab genau diesem Moment existiert dieser Protokoll-Link (<code>k26c26-s2</code>) und wächst mit jedem weiteren Schritt mit.
+              </p>
+
+              <!-- Isolierter Themenblock hinter dem Fensterbrief -->
+              <div class="topic-wrap" id="topicWrap" aria-label="Vorabinformationen und gemeinsamer Themenblock">
+                <div class="topic-head">
+                  <div class="topic-head-left">
+                    <span class="topic-kicker">Isoliert hinter dem Fensterbrief · JSONL Append-only</span>
+                    <h4 class="topic-title">Vorabinformationen &amp; gemeinsamer Themenblock</h4>
+                  </div>
+                  <div class="topic-head-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" id="btnTopicPinMgr" title="Bereichs-PINs verwalten (losgelöst vom Tresor-Werkzeug)">
+                      PIN-Verwaltung
+                    </button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btnTopicLock" style="display:none;">
+                      Bereich sperren
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Gesperrte Ansicht: nur Merkhinweis auf isolierte Bereichs-PIN -->
+                <div id="topicLockedView">
+                  <p class="topic-locked-note">
+                    Dieser Abschnitt enthält Vorabinformationen sowie begleitende Notizen vor, während und nach dem Gespräch und bleibt im öffentlichen Dokument vollständig hinter dem Fensterbrief verborgen. Zugriff besteht ausschließlich über eine für diesen Themenblock freigegebene Bereichs-PIN (auch für eingeladene Dritte, ohne die übrigen Mandatsdaten offenzulegen).
+                  </p>
+                  <form class="topic-pin-row" id="topicPinForm" autocomplete="off">
+                    <input
+                      type="password"
+                      inputmode="numeric"
+                      id="topicPinInput"
+                      class="pin-input"
+                      placeholder="Bereichs-PIN"
+                      aria-label="Bereichs-PIN für den Themenblock"
+                      maxlength="24"
+                    />
+                    <button type="submit" class="btn btn-sm" id="btnTopicUnlock">Themenblock öffnen</button>
+                  </form>
+                  <p class="topic-demo-hint">
+                    <strong>Demo-Bereichs-PINs zum Ausprobieren:</strong>
+                    <code>0412</code> Auftraggeber (Schreiben, Hausrecht &amp; KI-Eskalation) ·
+                    <code>0512</code> Gast (Schreiben) ·
+                    <code>0612</code> Unter-Gast (Nur-Lesen) ·
+                    <code>0712</code> Deaktivierte PIN ·
+                    <code>2612</code> Berater (mitlesend)
+                  </p>
+                </div>
+
+                <div class="topic-status" id="topicStatus" role="status" aria-live="polite"></div>
+
+                <!-- Entsperrte Ansicht -->
+                <div id="topicUnlockedView" style="display:none;">
+                  <div class="topic-role-bar" id="topicRoleBar"></div>
+
+                  <!-- Gast-Ausgründung (45-Min-Erstberatung auf eigene Rechnung) -->
+                  <div class="spinout-box" id="topicSpinoutBox">
+                    <strong>Eigenen Besprechungstermin ausgründen (45 Minuten · eigene Rechnung):</strong>
+                    <p style="margin:6px 0 8px; font-size:12.8px;">
+                      Als eingeladener Gast besteht kein Vertragsverhältnis im laufenden Mandat. Wenn sich hieraus ein eigenes Anliegen ergibt, kannst du direkt einen regulären <strong>45-Minuten-Erstberatungstermin (90 € mit 50/50-Versprechen)</strong> als eigenes Protokoll ausgründen. <em>Hinweis: Die 20-Minuten-Einheit für 40 € (ohne 50/50) bleibt ausschließlich dem Nachfassen bestehender Mandate sowie den Steuersprechtagen im Krankenhaus vorbehalten.</em>
+                    </p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                      <a class="btn btn-sm" href="https://burn.tips" target="_blank" rel="noopener" style="text-decoration:none;">Regulären 45-Min-Termin über Burn.tips anfragen</a>
+                      <button type="button" class="btn btn-ghost btn-sm" id="btnCloseSpinout">Schließen</button>
+                    </div>
+                  </div>
+
+                  <!-- PIN-Verwaltung direkt am Themenblock (losgelöst vom Tresor-Werkzeug) -->
+                  <div class="topic-panel" id="topicPinPanel">
+                    <h4>PIN-Verwaltung · Vererbungskaskade &amp; Empfänger-Hinweise</h4>
+                    <p style="margin:0 0 10px; font-size:12.3px; color:var(--ink-muted);">
+                      Es gilt immer das strengste Recht von oben nach unten (Schreiben → Nur-Lesen → Deaktiviert). Jede Nur-Lese-PIN darf weitere Nur-Lese-PINs anlegen, damit diese losgelöst von der eigenen PIN wieder deaktiviert werden können. Deaktivierte PINs verlieren sofort ihr Leserecht; bereits erstellte Texte bleiben ungestrichen mit dezenter Fußnote erhalten.
+                    </p>
+
+                    <div id="topicNotifyWrap" class="notify-row" style="display:none;">
+                      <label for="topicNotifySelect" style="font-weight:700; font-size:12px;">Meldung bei PIN-Änderungen:</label>
+                      <select id="topicNotifySelect">
+                        <option value="E-Mail bei jeder PIN-Änderung">E-Mail bei jeder PIN-Änderung</option>
+                        <option value="Signal-Nachricht bei jeder PIN-Änderung">Signal-Nachricht bei jeder PIN-Änderung</option>
+                        <option value="SMS bei jeder PIN-Änderung">SMS bei jeder PIN-Änderung</option>
+                        <option value="Keine aktive Meldung – nur Historie im HTML">Keine aktive Meldung – nur Historie im HTML</option>
+                      </select>
+                      <button type="button" class="btn btn-ghost btn-sm" id="btnSaveNotify">Speichern</button>
+                    </div>
+
+                    <ul class="pin-tree-list" id="topicPinTree"></ul>
+
+                    <div id="topicCreatePinWrap" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--line);">
+                      <strong style="font-size:12.5px; color:var(--ink);">Neue Unter-PIN erzeugen (mit eigenem Spielplatz bei Schreibrecht):</strong>
+                      <div class="pin-form-grid">
+                        <input type="text" id="newPinRecipient" placeholder="Empfänger-Hinweis (z. B. Steuerberater / Begleitung)" />
+                        <input type="text" id="newPinCode" placeholder="Neue PIN" maxlength="24" />
+                        <select id="newPinMode"></select>
+                        <button type="button" class="btn btn-sm" id="btnCreateSubPin">Anlegen</button>
+                      </div>
+                      <div id="newPinHint" style="font-size:11.5px; color:var(--ink-muted); margin-top:5px;"></div>
+                    </div>
+
+                    <details class="topic-details">
+                      <summary>Buchhalterische PIN- &amp; Ereignis-Historie (JSONL Append-only)</summary>
+                      <div class="jsonl-log" id="topicJsonlLog"></div>
+                    </details>
+
+                    <details class="topic-details">
+                      <summary>Aktualisierten Themenblock lokal neu versiegeln (HTML-Export)</summary>
+                      <p style="font-size:12px; color:var(--ink-muted); margin:6px 0;">
+                        Erzeugt lokal im Browser den aktualisierten <code>TOPIC_VAULT_PAYLOAD</code>-Block inklusive aller neuen Einträge, Streichungen und geänderten PIN-Slots (deaktivierte PINs sind daraus entfernt).
+                      </p>
+                      <button type="button" class="btn btn-ghost btn-sm" id="btnExportTopicVault">Verschlüsselten Block erzeugen</button>
+                      <textarea id="topicExportOut" rows="3" readonly style="width:100%; margin-top:6px; font-family:var(--font-mono); font-size:11.5px; padding:7px; border:1px solid var(--slot-border); border-radius:4px; display:none;"></textarea>
+                    </details>
+                  </div>
+
+                  <!-- Gemeinsame Textaufgabe mit eigenem Spielplatz pro PIN -->
+                  <div id="topicPlaygrounds"></div>
+                </div>
+              </div>
+            </article>
 
             <!-- Kontakt 1: Videotelefonie -->
             <article class="entry">
@@ -1676,6 +2289,893 @@
       } catch (err) {
         genOut.value = "Fehler im JSON: " + err.message;
       }
+    });
+
+
+    // =========================================================================
+    // Isolierter Themenblock-Tresor (k26c26-s2 · Vorabinfos, Spielplätze & PINs)
+    // Kein Klartext und keine Empfänger-Namen im HTML-Quelltext vorhanden.
+    // =========================================================================
+    const TOPIC_VAULT_PAYLOAD = {"v":2,"slots":[{"v":1,"alg":"PBKDF2-HMAC-SHA256/HMAC-CTR-EtM","iter":10000,"salt":"rorJH7OrplEqud8obMM3cg==","nonce":"KyVFA45w4XRaUIqtv4Brhg==","ct":"6hIrnB9tpAwQS5w3g1cMf3VmJZd3a3ex+qIa6KBHNgDsPj77brF/XkyGtymxEPj8Z07d5wTxLHXw4hucK6YFzlRkE6nywtptBw==","tag":"/PJ4YBWI+YCJeG1hdVn88gKuok7OeiC8NuqP96rDKWs=","sid":"s_berater"},{"v":1,"alg":"PBKDF2-HMAC-SHA256/HMAC-CTR-EtM","iter":10000,"salt":"uwoilhRyxDTJbl6DU7lxng==","nonce":"DJu0omRW/88iW/ur9CktZw==","ct":"JyVWcFEY2vKmZeakkQoAZ66rUQUP1933RGdgksRXzW2EHjiPESh/LOALIwzK8iRoRAZD+Z244MGalHTgID2wkOhiLaOjjYw=","tag":"dCQlH9bgSkQ9T29JDOYWJoqmlWxu1TjLjQtNtwZ3kzA=","sid":"s_kunde"},{"v":1,"alg":"PBKDF2-HMAC-SHA256/HMAC-CTR-EtM","iter":10000,"salt":"yJxaORoxbs6WzKKqyZ7cuw==","nonce":"ulnP7hNowjalp8XNUG7DBQ==","ct":"zm8tylTaIDkzn6RiWpdME+ETT6pfQ5yeGe7NiLiauGUxQrsMFxxVcV6QbaTSEnP43LY4bozVLH2UG3zqNnzyO90PZrfKd/dmPMiCUQ==","tag":"hilK9DJtDchvpEDg8N/q5s4QAswSJhIEgFpHVHVifHY=","sid":"s_maria"},{"v":1,"alg":"PBKDF2-HMAC-SHA256/HMAC-CTR-EtM","iter":10000,"salt":"T+anOyRP/j84Ifz5M/s1mQ==","nonce":"AAc8HSjXuMssnz9I9s34Jg==","ct":"L0hv5G7J0pkaZmaVAuUu6OG5wYwdCtopSzCn4CH+RG9MpMVxLivqn8jt91mTQ2thm/FuJtQ5Dv2hX16joBSXRk5KzlkYhupv8MRb","tag":"4+s43TaxmBkbpTwR602wrHMzUM2j6ptcAh0XOovLRo8=","sid":"s_sepp"}],"revoked":[{"salt":"nIb49eoqOTpQfEPQSuWNZw==","iter":10000,"hash":"1t4beIHTk9dS873i8HfxVoTLEfcn632fEsy/KTX4y74="}],"body":{"v":1,"alg":"PBKDF2-HMAC-SHA256/HMAC-CTR-EtM","iter":1000,"salt":"+MU5Z3Iw4zuud6YWrTjOtw==","nonce":"5Oiye77Jaxvnr4JcGT9vqQ==","ct":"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","tag":"ZVbzLb0bN2zGgO9MAQDsPwXRVa4v2I0ixTiVLOVdDAw="}};
+
+    let currentTopicVault = JSON.parse(JSON.stringify(TOPIC_VAULT_PAYLOAD));
+    let activeTopicKey = null;
+    let activeTopicPinId = null;
+    let activeTopicState = null;
+
+    const topicWrap = document.getElementById("topicWrap");
+    const topicLockedView = document.getElementById("topicLockedView");
+    const topicUnlockedView = document.getElementById("topicUnlockedView");
+    const topicPinForm = document.getElementById("topicPinForm");
+    const topicPinInput = document.getElementById("topicPinInput");
+    const btnTopicUnlock = document.getElementById("btnTopicUnlock");
+    const btnTopicLock = document.getElementById("btnTopicLock");
+    const btnTopicPinMgr = document.getElementById("btnTopicPinMgr");
+    const topicStatus = document.getElementById("topicStatus");
+    const topicRoleBar = document.getElementById("topicRoleBar");
+    const topicPinPanel = document.getElementById("topicPinPanel");
+    const topicPinTree = document.getElementById("topicPinTree");
+    const topicNotifyWrap = document.getElementById("topicNotifyWrap");
+    const topicNotifySelect = document.getElementById("topicNotifySelect");
+    const btnSaveNotify = document.getElementById("btnSaveNotify");
+    const topicCreatePinWrap = document.getElementById("topicCreatePinWrap");
+    const newPinRecipient = document.getElementById("newPinRecipient");
+    const newPinCode = document.getElementById("newPinCode");
+    const newPinMode = document.getElementById("newPinMode");
+    const newPinHint = document.getElementById("newPinHint");
+    const btnCreateSubPin = document.getElementById("btnCreateSubPin");
+    const topicJsonlLog = document.getElementById("topicJsonlLog");
+    const btnExportTopicVault = document.getElementById("btnExportTopicVault");
+    const topicExportOut = document.getElementById("topicExportOut");
+    const topicPlaygrounds = document.getElementById("topicPlaygrounds");
+    const topicSpinoutBox = document.getElementById("topicSpinoutBox");
+    const btnCloseSpinout = document.getElementById("btnCloseSpinout");
+
+    function setTopicStatus(msg, type) {
+      if (!msg) {
+        topicStatus.textContent = "";
+        topicStatus.className = "topic-status";
+        return;
+      }
+      topicStatus.textContent = msg;
+      topicStatus.className = "topic-status visible " + (type || "");
+    }
+
+    function nowStampDe() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + ", " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + " Uhr";
+    }
+
+    async function hashPinWithSalt(pin, saltBytes, iter) {
+      const pwd = te.encode(pin);
+      if (hasSubtle) {
+        const baseKey = await window.crypto.subtle.importKey("raw", pwd, "PBKDF2", false, ["deriveBits"]);
+        const bits = await window.crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt: saltBytes, iterations: iter, hash: "SHA-256" },
+          baseKey,
+          256
+        );
+        return new Uint8Array(bits);
+      }
+      return pbkdf2Sync(pwd, saltBytes, iter, 32);
+    }
+
+    function getPinById(pinId) {
+      if (!activeTopicState) return null;
+      return activeTopicState.pins.find((p) => p.id === pinId) || null;
+    }
+
+    // Strikte Top-Down-Vererbung: Deaktiviert > Nur-Lesen > Schreiben
+    function getEffectiveStatus(pinId) {
+      const p = getPinById(pinId);
+      if (!p) return { mode: "deactivated", cappedBy: null, deactivatedAt: null };
+      if (p.role === "advisor") return { mode: "advisor", cappedBy: null, deactivatedAt: null };
+
+      const chain = [];
+      let cur = p;
+      const seen = new Set();
+      while (cur && !seen.has(cur.id)) {
+        seen.add(cur.id);
+        chain.push(cur);
+        cur = cur.parentId ? getPinById(cur.parentId) : null;
+      }
+
+      for (let i = chain.length - 1; i >= 0; i--) {
+        if (chain[i].ownMode === "deactivated") {
+          return {
+            mode: "deactivated",
+            cappedBy: chain[i].id === p.id ? null : chain[i].label,
+            deactivatedAt: chain[i].deactivatedAt || null
+          };
+        }
+      }
+      for (let i = chain.length - 1; i >= 0; i--) {
+        if (chain[i].ownMode === "read") {
+          return {
+            mode: "read",
+            cappedBy: chain[i].id === p.id ? null : chain[i].label,
+            deactivatedAt: null
+          };
+        }
+      }
+      return { mode: "write", cappedBy: null, deactivatedAt: null };
+    }
+
+    function isDescendantOf(candidateId, ancestorId) {
+      let cur = getPinById(candidateId);
+      const seen = new Set();
+      while (cur && cur.parentId && !seen.has(cur.id)) {
+        seen.add(cur.id);
+        if (cur.parentId === ancestorId) return true;
+        cur = getPinById(cur.parentId);
+      }
+      return false;
+    }
+
+    function getSubtreePinIds(rootId) {
+      const out = [rootId];
+      for (const p of activeTopicState.pins) {
+        if (p.id !== rootId && isDescendantOf(p.id, rootId)) out.push(p.id);
+      }
+      return out;
+    }
+
+    function canManagePin(actorId, targetId) {
+      const actor = getPinById(actorId);
+      const target = getPinById(targetId);
+      if (!actor || !target || actorId === targetId) return false;
+      const actorEff = getEffectiveStatus(actorId);
+      if (actorEff.mode === "deactivated" || actor.role === "advisor") return false;
+      if (actor.role === "client") return target.role === "guest";
+      return target.role === "guest" && isDescendantOf(targetId, actorId);
+    }
+
+    async function persistTopicVaultInMemory() {
+      if (!activeTopicState || !activeTopicKey) return;
+      currentTopicVault.body = await encryptVaultJs(activeTopicState, activeTopicKey, 1000);
+    }
+
+    function buildEntriesModel() {
+      const entriesMap = new Map();
+      const order = [];
+      for (const ev of activeTopicState.events) {
+        if (ev.type === "entry_add") {
+          const obj = {
+            entryId: ev.entryId,
+            authorPinId: ev.authorPinId,
+            phase: ev.phase || "Notiz",
+            text: ev.text,
+            createdAt: ev.ts,
+            struck: false,
+            struckAt: null,
+            struckBy: null,
+            struckReason: null,
+            answerRequested: false,
+            answerRequestedAt: null,
+            aiAnswer: null,
+            escalated: false,
+            escalatedAt: null
+          };
+          entriesMap.set(ev.entryId, obj);
+          order.push(obj);
+        } else if (ev.type === "entry_strike") {
+          const item = entriesMap.get(ev.entryId);
+          if (item) {
+            item.struck = true;
+            item.struckAt = ev.ts;
+            item.struckBy = ev.actorPinId;
+            item.struckReason = ev.reason || "";
+          }
+        } else if (ev.type === "entry_restore") {
+          const item = entriesMap.get(ev.entryId);
+          if (item) {
+            item.struck = false;
+            item.struckAt = null;
+            item.struckBy = null;
+            item.struckReason = null;
+          }
+        } else if (ev.type === "answer_request") {
+          const item = entriesMap.get(ev.entryId);
+          if (item) {
+            item.answerRequested = true;
+            item.answerRequestedAt = ev.ts;
+            item.aiAnswer = ev.aiAnswer;
+          }
+        } else if (ev.type === "answer_escalate") {
+          const item = entriesMap.get(ev.entryId);
+          if (item) {
+            item.escalated = true;
+            item.escalatedAt = ev.ts;
+          }
+        }
+      }
+      return order;
+    }
+
+    function generateLocalDemoAiAnswer(sentenceText) {
+      const s = sentenceText.toLowerCase();
+      if (s.includes("frist") || s.includes("widerspruch") || s.includes("mahnung")) {
+        return "Automatische KI-Vorprüfung (isoliert auf diesen Satz): Maßgeblich ist das Zugangsdatum eines rechtsmittelfähigen Bescheids (in der Regel ein Monat Widerspruchsfrist). Automatische App-Erinnerungen ohne Bescheid setzen keine reguläre Rechtsbehelfsfrist in Gang.";
+      }
+      if (s.includes("kosten") || s.includes("honorar") || s.includes("euro") || s.includes("40")) {
+        return "Automatische KI-Vorprüfung (isoliert auf diesen Satz): Im laufenden Mandat gilt volle Kostentransparenz vorab – ein zusätzlicher 20-Minuten-Nachlauf (40 €, ohne 50/50) entsteht niemals stillschweigend, sondern nur nach vorheriger Rückmeldung und ausdrücklicher Freigabe.";
+      }
+      return "Automatische KI-Vorprüfung (isoliert auf diesen einzelnen Satz, ohne Zugriff auf übrige Fensterbrief-Stammdaten): Ihr Hinweis wurde strukturiert erfasst. Empfehlung für die Gesprächspraxis: Den Punkt sachlich und kurz ansprechen, Belege geordnet bereithalten und im Zweifel eine kurze schriftliche Bestätigung mit Datum und Ansprechperson mitnehmen. Reicht diese Vorprüfung nicht aus, können Sie den Satz unten direkt an Joseph Gaßner eskalieren.";
+    }
+
+    function renderTopicRoleBar() {
+      const actor = getPinById(activeTopicPinId);
+      const eff = getEffectiveStatus(activeTopicPinId);
+      topicRoleBar.innerHTML = "";
+
+      const left = document.createElement("div");
+      const badge = document.createElement("span");
+      badge.className = "topic-role-badge " + (eff.mode === "read" ? "read" : eff.mode === "advisor" ? "advisor" : "");
+      badge.textContent = eff.mode === "advisor"
+        ? "Berater · Mitlesend"
+        : eff.mode === "write"
+          ? (actor.role === "client" ? "Auftraggeber · Schreiben & Hausrecht" : "Gast · Schreiben & Lesen")
+          : "Nur-Lesen";
+      left.appendChild(badge);
+
+      const desc = document.createElement("span");
+      if (actor.role === "client") {
+        desc.textContent = actor.label + " · Vertragspartner (exklusives Recht auf „Um Antwort wird gebeten“ & Durchstreichen fremder Einwürfe).";
+      } else if (actor.role === "advisor") {
+        desc.textContent = actor.label + " · Liest die gemeinsame Textaufgabe mit, respektiert fremde Spielplätze.";
+      } else if (eff.mode === "write") {
+        desc.textContent = actor.label + " · Eigener Spielplatz aktiv; „Um Antwort wird gebeten“ bleibt dem zahlenden Kunden vorbehalten.";
+      } else {
+        desc.textContent = actor.label + " · Lesezugriff auf den Themenblock" + (eff.cappedBy ? " (über " + eff.cappedBy + " auf Nur-Lesen gedeckelt)" : "") + "; darf weitere Nur-Lese-PINs anlegen.";
+      }
+      left.appendChild(desc);
+      topicRoleBar.appendChild(left);
+
+      if (actor.role === "guest") {
+        const btnSpin = document.createElement("button");
+        btnSpin.type = "button";
+        btnSpin.className = "btn btn-ghost btn-sm";
+        btnSpin.textContent = "Eigenen 45-Min-Termin ausgründen";
+        btnSpin.addEventListener("click", () => {
+          topicSpinoutBox.classList.toggle("open");
+        });
+        topicRoleBar.appendChild(btnSpin);
+      }
+    }
+
+    function renderPinManager() {
+      const actor = getPinById(activeTopicPinId);
+      const actorEff = getEffectiveStatus(activeTopicPinId);
+
+      if (actor.role === "client") {
+        topicNotifyWrap.style.display = "flex";
+        topicNotifySelect.value = activeTopicState.meta.notifyChannel || "E-Mail bei jeder PIN-Änderung";
+      } else {
+        topicNotifyWrap.style.display = "none";
+      }
+
+      const visiblePins = activeTopicState.pins.filter((p) => {
+        if (actor.role === "client" || actor.role === "advisor") return true;
+        return p.id === actor.id || isDescendantOf(p.id, actor.id);
+      });
+
+      function depthOf(p) {
+        let d = 0, cur = p;
+        const seen = new Set();
+        while (cur && cur.parentId && !seen.has(cur.id)) {
+          seen.add(cur.id);
+          d++;
+          cur = getPinById(cur.parentId);
+        }
+        return d;
+      }
+
+      topicPinTree.innerHTML = "";
+      for (const p of visiblePins) {
+        const eff = getEffectiveStatus(p.id);
+        const li = document.createElement("li");
+        li.className = "pin-tree-item" + (eff.mode === "deactivated" ? " deactivated" : "");
+        const indent = Math.min(depthOf(p) * 18, 54);
+        if (indent > 0) li.style.marginLeft = indent + "px";
+
+        const top = document.createElement("div");
+        top.className = "pin-tree-top";
+
+        const titleEl = document.createElement("strong");
+        titleEl.textContent = p.label + (p.id === actor.id ? " (aktuell aktiv)" : "");
+        top.appendChild(titleEl);
+
+        const tag = document.createElement("span");
+        tag.className = "pin-mode-tag " + (eff.mode === "write" ? "write" : eff.mode === "deactivated" ? "deactivated" : "read");
+        if (eff.mode === "advisor") {
+          tag.textContent = "Berater (mitlesend)";
+        } else if (eff.mode === "deactivated") {
+          tag.textContent = eff.cappedBy ? "Deaktiviert (Kaskade über " + eff.cappedBy + ")" : "Deaktiviert (Einweg)";
+        } else if (eff.mode === "read") {
+          tag.textContent = eff.cappedBy ? "Nur-Lesen (geerbt von " + eff.cappedBy + ")" : "Nur-Lesen";
+        } else {
+          tag.textContent = "Schreiben & Lesen";
+        }
+        top.appendChild(tag);
+        li.appendChild(top);
+
+        const rec = document.createElement("div");
+        rec.className = "pin-tree-recipient";
+        const parentObj = p.parentId ? getPinById(p.parentId) : null;
+        rec.textContent = "Empfänger: " + p.recipient + " · Angelegt am " + p.createdAt + (parentObj ? " · Über: " + parentObj.label : "") + (eff.deactivatedAt ? " · Deaktiviert am " + eff.deactivatedAt : "");
+        li.appendChild(rec);
+
+        if (canManagePin(actor.id, p.id) && eff.mode !== "deactivated") {
+          const actRow = document.createElement("div");
+          actRow.className = "pin-tree-actions";
+
+          if (actorEff.mode === "write") {
+            const btnToggle = document.createElement("button");
+            btnToggle.type = "button";
+            btnToggle.className = "link-btn";
+            const nextMode = p.ownMode === "write" ? "read" : "write";
+            btnToggle.textContent = p.ownMode === "write" ? "Auf Nur-Lesen umstellen" : "Schreibrecht wieder freigeben";
+            btnToggle.addEventListener("click", async () => {
+              p.ownMode = nextMode;
+              activeTopicState.events.push({
+                id: "ev_" + Date.now(),
+                ts: nowStampDe(),
+                type: "pin_mode",
+                actorPinId: actor.id,
+                targetPinId: p.id,
+                detail: p.label + " auf „" + (nextMode === "read" ? "Nur-Lesen" : "Schreiben & Lesen") + "“ umgestellt (Vererbung aktiv)."
+              });
+              await persistTopicVaultInMemory();
+              setTopicStatus("Berechtigung für „" + p.label + "“ aktualisiert – Vererbung auf eventuelle Unter-PINs sofort wirksam.", "ok");
+              renderAllTopicViews();
+            });
+            actRow.appendChild(btnToggle);
+          }
+
+          const btnDeact = document.createElement("button");
+          btnDeact.type = "button";
+          btnDeact.className = "link-btn ask-btn";
+          btnDeact.textContent = "Dauerhaft deaktivieren (inkl. Unter-PINs)";
+          btnDeact.addEventListener("click", async () => {
+            const ts = nowStampDe();
+            const affectedIds = getSubtreePinIds(p.id);
+            p.ownMode = "deactivated";
+            p.deactivatedAt = ts;
+            p.deactivatedBy = actor.id;
+
+            const dropSlotIds = new Set();
+            for (const aid of affectedIds) {
+              const ap = getPinById(aid);
+              if (ap && ap.slotId) {
+                dropSlotIds.add(ap.slotId);
+                ap.slotId = null;
+              }
+            }
+            currentTopicVault.slots = currentTopicVault.slots.filter((s) => !dropSlotIds.has(s.sid));
+
+            activeTopicState.events.push({
+              id: "ev_" + Date.now(),
+              ts: ts,
+              type: "pin_deactivate",
+              actorPinId: actor.id,
+              targetPinId: p.id,
+              detail: p.label + " dauerhaft deaktiviert (Kaskade über " + affectedIds.length + " PIN(s); Leserechte entzogen, bestehende Texte bleiben ungestrichen)."
+            });
+            await persistTopicVaultInMemory();
+            setTopicStatus("PIN „" + p.label + "“ samt eventueller Unter-PINs deaktiviert – Leserechte entzogen, Texte bleiben ungestrichen mit Fußnote erhalten.", "ok");
+            renderAllTopicViews();
+          });
+          actRow.appendChild(btnDeact);
+
+          li.appendChild(actRow);
+        }
+
+        topicPinTree.appendChild(li);
+      }
+
+      if (actor.role === "advisor" || actorEff.mode === "deactivated") {
+        topicCreatePinWrap.style.display = "none";
+      } else {
+        topicCreatePinWrap.style.display = "block";
+        newPinMode.innerHTML = "";
+        if (actorEff.mode === "write") {
+          const optW = document.createElement("option");
+          optW.value = "write";
+          optW.textContent = "Schreiben & Lesen";
+          const optR = document.createElement("option");
+          optR.value = "read";
+          optR.textContent = "Nur-Lesen";
+          newPinMode.appendChild(optW);
+          newPinMode.appendChild(optR);
+          newPinHint.textContent = "Mit Schreibrecht kannst du sowohl Schreib-PINs (eigener Spielplatz) als auch Nur-Lese-PINs nach unten vergeben.";
+        } else {
+          const optR = document.createElement("option");
+          optR.value = "read";
+          optR.textContent = "Nur-Lesen (vererbt)";
+          newPinMode.appendChild(optR);
+          newPinHint.textContent = "Als Nur-Lese-PIN kannst du gezielt weitere Nur-Lese-PINs erzeugen und später unabhängig von deiner eigenen PIN deaktivieren.";
+        }
+      }
+
+      topicJsonlLog.innerHTML = "";
+      for (const ev of activeTopicState.events) {
+        const line = document.createElement("div");
+        const actorObj = getPinById(ev.actorPinId || ev.authorPinId);
+        const actorName = actorObj ? actorObj.label : (ev.actorPinId || "System");
+        line.textContent = JSON.stringify({
+          ts: ev.ts,
+          type: ev.type,
+          actor: actorName,
+          detail: ev.detail || ev.reason || (ev.text ? ev.text.slice(0, 68) + (ev.text.length > 68 ? "…" : "") : "")
+        });
+        topicJsonlLog.appendChild(line);
+      }
+    }
+
+    function renderPlaygrounds() {
+      const actor = getPinById(activeTopicPinId);
+      const actorEff = getEffectiveStatus(activeTopicPinId);
+      const allEntries = buildEntriesModel();
+
+      const playgroundIds = [];
+      for (const p of activeTopicState.pins) {
+        const hasEntries = allEntries.some((e) => e.authorPinId === p.id);
+        const isOwnWrite = p.id === actor.id && actorEff.mode === "write";
+        if (hasEntries || isOwnWrite) {
+          playgroundIds.push(p.id);
+        }
+      }
+
+      topicPlaygrounds.innerHTML = "";
+      for (const pid of playgroundIds) {
+        const owner = getPinById(pid);
+        const ownerEff = getEffectiveStatus(pid);
+        const entries = allEntries.filter((e) => e.authorPinId === pid);
+        const isOwn = pid === actor.id;
+
+        const card = document.createElement("div");
+        card.className = "playground-card" + (isOwn ? " own-playground" : "");
+
+        const head = document.createElement("div");
+        head.className = "playground-head";
+
+        const ownerEl = document.createElement("span");
+        ownerEl.className = "playground-owner";
+        ownerEl.textContent = "Spielplatz · " + owner.label;
+        head.appendChild(ownerEl);
+
+        const badge = document.createElement("span");
+        badge.className = "playground-badge";
+        if (owner.role === "client") {
+          badge.textContent = "Auftraggeber · Hausrecht";
+        } else if (ownerEff.mode === "deactivated") {
+          badge.textContent = "Zugang deaktiviert (Text bleibt gültig)";
+        } else if (ownerEff.mode === "read") {
+          badge.textContent = "Aktuell Nur-Lesen";
+        } else {
+          badge.textContent = "Eigener Schreib-Spielplatz";
+        }
+        head.appendChild(badge);
+        card.appendChild(head);
+
+        if (entries.length === 0) {
+          const empty = document.createElement("p");
+          empty.style.cssText = "font-family:var(--font-sans); font-size:12.5px; color:var(--ink-muted); margin:0 0 6px;";
+          empty.textContent = "Noch keine Einträge in deinem Spielplatz. Du kannst unten direkt deinen ersten Hinweis anfügen.";
+          card.appendChild(empty);
+        }
+
+        for (const entry of entries) {
+          const eDiv = document.createElement("div");
+          eDiv.className = "topic-entry" + (entry.struck ? " struck" : "");
+
+          const pText = document.createElement("p");
+          pText.className = "topic-entry-text";
+          pText.textContent = entry.text;
+          eDiv.appendChild(pText);
+
+          const foot = document.createElement("div");
+          foot.className = "topic-footnote";
+          let footParts = [entry.phase + " · " + entry.createdAt];
+          if (ownerEff.mode === "deactivated") {
+            footParts.push("Zugang des Verfassers deaktiviert" + (ownerEff.deactivatedAt ? " am " + ownerEff.deactivatedAt : "") + " (Eintrag nicht gelöscht)");
+          }
+          if (entry.struck) {
+            const striker = getPinById(entry.struckBy);
+            const who = striker && striker.role === "client" && entry.authorPinId !== striker.id
+              ? "Auftraggeber (Hausrecht)"
+              : "Verfasser";
+            footParts.push("Durchgestrichen am " + entry.struckAt + " durch " + who + (entry.struckReason ? " – " + entry.struckReason : "") + " · aus KI-Zusammenfassung ausgeblendet");
+          }
+          foot.textContent = footParts.join(" · ");
+          eDiv.appendChild(foot);
+
+          const actBar = document.createElement("div");
+          actBar.className = "topic-entry-actions";
+
+          const canStrikeThis = (actor.role === "client") || (isOwn && actorEff.mode === "write");
+          const struckByClientVeto = entry.struck && entry.struckBy !== entry.authorPinId;
+
+          if (canStrikeThis) {
+            if (!entry.struck) {
+              const btnStrike = document.createElement("button");
+              btnStrike.type = "button";
+              btnStrike.className = "link-btn";
+              btnStrike.textContent = (actor.role === "client" && !isOwn) ? "Durchstreichen (Hausrecht)" : "Durchstreichen";
+              btnStrike.addEventListener("click", async () => {
+                activeTopicState.events.push({
+                  id: "ev_" + Date.now(),
+                  ts: nowStampDe(),
+                  type: "entry_strike",
+                  entryId: entry.entryId,
+                  actorPinId: actor.id,
+                  reason: (actor.role === "client" && !isOwn)
+                    ? "Vom Auftraggeber aus dem Beratungsfokus genommen."
+                    : "Vom Verfasser zurückgezogen."
+                });
+                await persistTopicVaultInMemory();
+                renderAllTopicViews();
+              });
+              actBar.appendChild(btnStrike);
+            } else if (actor.role === "client" || (!struckByClientVeto && isOwn && actorEff.mode === "write")) {
+              const btnRestore = document.createElement("button");
+              btnRestore.type = "button";
+              btnRestore.className = "link-btn";
+              btnRestore.textContent = "Streichung aufheben";
+              btnRestore.addEventListener("click", async () => {
+                activeTopicState.events.push({
+                  id: "ev_" + Date.now(),
+                  ts: nowStampDe(),
+                  type: "entry_restore",
+                  entryId: entry.entryId,
+                  actorPinId: actor.id,
+                  detail: "Streichung durch " + actor.label + " aufgehoben."
+                });
+                await persistTopicVaultInMemory();
+                renderAllTopicViews();
+              });
+              actBar.appendChild(btnRestore);
+            }
+          }
+
+          if (actor.role === "client" && !entry.struck && !entry.answerRequested) {
+            const btnAsk = document.createElement("button");
+            btnAsk.type = "button";
+            btnAsk.className = "link-btn ask-btn";
+            btnAsk.textContent = "Um Antwort wird gebeten";
+            btnAsk.addEventListener("click", async () => {
+              activeTopicState.events.push({
+                id: "ev_" + Date.now(),
+                ts: nowStampDe(),
+                type: "answer_request",
+                entryId: entry.entryId,
+                actorPinId: actor.id,
+                aiAnswer: generateLocalDemoAiAnswer(entry.text)
+              });
+              await persistTopicVaultInMemory();
+              setTopicStatus("„Um Antwort wird gebeten“ markiert – automatische KI-Vorprüfung lokal erstellt.", "ok");
+              renderAllTopicViews();
+            });
+            actBar.appendChild(btnAsk);
+          }
+
+          if (actBar.children.length > 0) {
+            eDiv.appendChild(actBar);
+          }
+
+          if (entry.answerRequested && !entry.struck) {
+            const aiBox = document.createElement("div");
+            aiBox.className = "ai-reply-box";
+
+            const aiHead = document.createElement("div");
+            aiHead.className = "ai-reply-head";
+            aiHead.textContent = "Um Antwort wird gebeten (" + entry.answerRequestedAt + ") · KI-Vorprüfung";
+            aiBox.appendChild(aiHead);
+
+            const aiBody = document.createElement("div");
+            aiBody.textContent = entry.aiAnswer;
+            aiBox.appendChild(aiBody);
+
+            const escBar = document.createElement("div");
+            escBar.className = "escalate-bar";
+
+            if (entry.escalated) {
+              const escBadge = document.createElement("span");
+              escBadge.className = "escalated-badge";
+              escBadge.textContent = "An Joseph Gaßner eskaliert (" + entry.escalatedAt + ") · Vorab-Honorarklärung aktiv";
+              escBar.appendChild(escBadge);
+            } else if (actor.role === "client") {
+              const btnEsc = document.createElement("button");
+              btnEsc.type = "button";
+              btnEsc.className = "btn btn-sm";
+              btnEsc.style.alignSelf = "flex-start";
+              btnEsc.textContent = "An Joseph Gaßner als Gesprächspartner eskalieren";
+              btnEsc.addEventListener("click", async () => {
+                activeTopicState.events.push({
+                  id: "ev_" + Date.now(),
+                  ts: nowStampDe(),
+                  type: "answer_escalate",
+                  entryId: entry.entryId,
+                  actorPinId: actor.id,
+                  detail: "Eskalation an Gesprächspartner ausgelöst (Vorab-Klärung bei möglichem 20-Min-/40-€-Nachlauf)."
+                });
+                await persistTopicVaultInMemory();
+                setTopicStatus("An Joseph Gaßner eskaliert – vor eventuellen Zusatzkosten (20 Min / 40 €) erfolgt stets eine Vorab-Rückmeldung.", "ok");
+                renderAllTopicViews();
+              });
+              escBar.appendChild(btnEsc);
+            }
+
+            const safety = document.createElement("div");
+            safety.className = "escalate-safety";
+            safety.textContent = "Kostensicherheit: Ich melde mich immer vorher, falls das Nachfassen nicht mehr vom bisherigen Honorar umfasst ist, und kläre erst, ob weitere 20 Minuten für 40 € (ohne 50/50) gebucht werden sollen.";
+            escBar.appendChild(safety);
+
+            aiBox.appendChild(escBar);
+            eDiv.appendChild(aiBox);
+          }
+
+          card.appendChild(eDiv);
+        }
+
+        if (isOwn && actorEff.mode === "write") {
+          const form = document.createElement("form");
+          form.className = "playground-form";
+
+          const ta = document.createElement("textarea");
+          ta.placeholder = actor.role === "client"
+            ? "Neuen Satz oder Notiz anfügen (Vorabinfo, während des Gesprächs oder zur Nachbereitung)…"
+            : "Eigenen Hinweis in deinem Spielplatz anfügen (bestehende fremde Texte bleiben unverändert)…";
+          form.appendChild(ta);
+
+          const bar = document.createElement("div");
+          bar.className = "playground-form-bar";
+
+          const leftCtrl = document.createElement("div");
+          leftCtrl.style.cssText = "display:flex; gap:8px; align-items:center; flex-wrap:wrap;";
+
+          const selPhase = document.createElement("select");
+          ["Vorabinfo", "Gesprächsnotiz", "Nachbereitung"].forEach((ph) => {
+            const o = document.createElement("option");
+            o.value = ph;
+            o.textContent = ph;
+            selPhase.appendChild(o);
+          });
+          leftCtrl.appendChild(selPhase);
+
+          let chkAsk = null;
+          if (actor.role === "client") {
+            const lbl = document.createElement("label");
+            lbl.style.cssText = "font-size:12px; display:inline-flex; align-items:center; gap:5px; cursor:pointer;";
+            chkAsk = document.createElement("input");
+            chkAsk.type = "checkbox";
+            lbl.appendChild(chkAsk);
+            lbl.appendChild(document.createTextNode("Direkt „Um Antwort wird gebeten“"));
+            leftCtrl.appendChild(lbl);
+          }
+          bar.appendChild(leftCtrl);
+
+          const btnAdd = document.createElement("button");
+          btnAdd.type = "submit";
+          btnAdd.className = "btn btn-sm";
+          btnAdd.textContent = "Eintrag anfügen";
+          bar.appendChild(btnAdd);
+
+          form.appendChild(bar);
+
+          form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const txt = (ta.value || "").trim();
+            if (!txt) return;
+            const ts = nowStampDe();
+            const eid = "e_" + Date.now();
+            activeTopicState.events.push({
+              id: "ev_" + Date.now(),
+              ts: ts,
+              type: "entry_add",
+              entryId: eid,
+              authorPinId: actor.id,
+              phase: selPhase.value,
+              text: txt
+            });
+            if (chkAsk && chkAsk.checked) {
+              activeTopicState.events.push({
+                id: "ev_" + (Date.now() + 1),
+                ts: ts,
+                type: "answer_request",
+                entryId: eid,
+                actorPinId: actor.id,
+                aiAnswer: generateLocalDemoAiAnswer(txt)
+              });
+            }
+            await persistTopicVaultInMemory();
+            setTopicStatus("Eintrag revisionssicher (Append-only) mit Zeitstempel angefügt.", "ok");
+            renderAllTopicViews();
+          });
+
+          card.appendChild(form);
+        }
+
+        topicPlaygrounds.appendChild(card);
+      }
+    }
+
+    function renderAllTopicViews() {
+      if (!activeTopicState || !activeTopicPinId) return;
+      renderTopicRoleBar();
+      renderPinManager();
+      renderPlaygrounds();
+    }
+
+    topicPinForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pin = (topicPinInput.value || "").trim();
+      if (!pin) {
+        setTopicStatus("Bitte eine Bereichs-PIN für den Themenblock eingeben.", "error");
+        topicPinInput.focus();
+        return;
+      }
+      btnTopicUnlock.disabled = true;
+      btnTopicUnlock.textContent = "Prüfe…";
+      setTopicStatus("", "");
+      try {
+        let matchedSlot = null;
+        for (const s of currentTopicVault.slots) {
+          try {
+            matchedSlot = await decryptVault(s, pin);
+            break;
+          } catch (_) {}
+        }
+
+        if (!matchedSlot) {
+          let isRevoked = false;
+          for (const rv of (currentTopicVault.revoked || [])) {
+            const h = await hashPinWithSalt(pin, b64ToBytes(rv.salt), rv.iter);
+            if (constTimeEqual(h, b64ToBytes(rv.hash))) {
+              isRevoked = true;
+              break;
+            }
+          }
+          if (isRevoked) {
+            setTopicStatus("Diese PIN wurde deaktiviert – sämtliche Zugriffs- und Leserechte für den Themenblock wurden entzogen.", "error");
+          } else {
+            setTopicStatus("Bereichs-PIN ungültig oder deaktiviert – der Themenblock bleibt versiegelt.", "error");
+          }
+          topicPinInput.select();
+          return;
+        }
+
+        const body = await decryptVault(currentTopicVault.body, matchedSlot.rk);
+        activeTopicKey = matchedSlot.rk;
+        activeTopicPinId = matchedSlot.pid;
+        activeTopicState = body;
+
+        const eff = getEffectiveStatus(activeTopicPinId);
+        if (eff.mode === "deactivated") {
+          activeTopicKey = null;
+          activeTopicPinId = null;
+          activeTopicState = null;
+          setTopicStatus("Diese PIN wurde (ggf. über eine übergeordnete PIN) deaktiviert – kein Lesezugriff mehr.", "error");
+          return;
+        }
+
+        topicPinInput.value = "";
+        topicWrap.classList.add("unlocked");
+        topicLockedView.style.display = "none";
+        topicUnlockedView.style.display = "block";
+        btnTopicLock.style.display = "inline-block";
+        topicSpinoutBox.classList.remove("open");
+        renderAllTopicViews();
+        setTopicStatus("Themenblock lokal im Browser entsiegelt – gemeinsame Textaufgabe aktiv.", "ok");
+      } finally {
+        btnTopicUnlock.disabled = false;
+        btnTopicUnlock.textContent = "Themenblock öffnen";
+      }
+    });
+
+    btnTopicLock.addEventListener("click", () => {
+      activeTopicKey = null;
+      activeTopicPinId = null;
+      activeTopicState = null;
+      topicPlaygrounds.innerHTML = "";
+      topicPinTree.innerHTML = "";
+      topicJsonlLog.innerHTML = "";
+      topicExportOut.style.display = "none";
+      topicPinPanel.classList.remove("open");
+      topicSpinoutBox.classList.remove("open");
+      topicWrap.classList.remove("unlocked");
+      topicUnlockedView.style.display = "none";
+      topicLockedView.style.display = "block";
+      btnTopicLock.style.display = "none";
+      setTopicStatus("Themenblock wieder gesperrt – entschlüsselte Inhalte aus dem Speicher entfernt.", "");
+    });
+
+    btnTopicPinMgr.addEventListener("click", () => {
+      if (!activeTopicState) {
+        setTopicStatus("Bitte zuerst eine gültige Bereichs-PIN eingeben (z. B. 0412 für Auftraggeber oder 0512 / 0612 für Gäste), um die PIN-Verwaltung zu öffnen.", "");
+        topicPinInput.focus();
+        topicPinInput.select();
+        return;
+      }
+      topicPinPanel.classList.toggle("open");
+    });
+
+    btnCloseSpinout.addEventListener("click", () => topicSpinoutBox.classList.remove("open"));
+
+    btnSaveNotify.addEventListener("click", async () => {
+      if (!activeTopicState) return;
+      const actor = getPinById(activeTopicPinId);
+      if (!actor || actor.role !== "client") return;
+      activeTopicState.meta.notifyChannel = topicNotifySelect.value;
+      activeTopicState.events.push({
+        id: "ev_" + Date.now(),
+        ts: nowStampDe(),
+        type: "notify_update",
+        actorPinId: actor.id,
+        detail: "Benachrichtigung bei PIN-Änderungen geändert auf: " + topicNotifySelect.value
+      });
+      await persistTopicVaultInMemory();
+      setTopicStatus("Benachrichtigungseinstellung für PIN-Änderungen gespeichert.", "ok");
+      renderPinManager();
+    });
+
+    btnCreateSubPin.addEventListener("click", async () => {
+      if (!activeTopicState) return;
+      const actor = getPinById(activeTopicPinId);
+      const actorEff = getEffectiveStatus(activeTopicPinId);
+      if (!actor || actor.role === "advisor" || actorEff.mode === "deactivated") return;
+
+      const rec = (newPinRecipient.value || "").trim();
+      const code = (newPinCode.value || "").trim();
+      const requestedMode = actorEff.mode === "write" ? newPinMode.value : "read";
+
+      if (!rec || !code) {
+        setTopicStatus("Bitte Empfänger-Hinweis und eine neue PIN eintragen.", "error");
+        return;
+      }
+
+      const newId = "pin_sub_" + Date.now();
+      const newSid = "s_" + Date.now();
+      const ts = nowStampDe();
+
+      const slotEnc = await encryptVaultJs({ rk: activeTopicKey, pid: newId }, code, 10000);
+      slotEnc.sid = newSid;
+      currentTopicVault.slots.push(slotEnc);
+
+      const newPinObj = {
+        id: newId,
+        slotId: newSid,
+        label: (requestedMode === "write" ? "Gast · " : "Lese-Gast · ") + rec.split("(")[0].trim(),
+        recipient: rec,
+        role: "guest",
+        parentId: actor.id,
+        ownMode: requestedMode,
+        createdAt: ts,
+        createdBy: actor.id
+      };
+      activeTopicState.pins.push(newPinObj);
+      activeTopicState.events.push({
+        id: "ev_" + Date.now(),
+        ts: ts,
+        type: "pin_create",
+        actorPinId: actor.id,
+        targetPinId: newId,
+        detail: (requestedMode === "write" ? "Schreib-PIN" : "Nur-Lese-PIN") + " für „" + rec + "“ unterhalb von " + actor.label + " angelegt."
+      });
+
+      await persistTopicVaultInMemory();
+      newPinRecipient.value = "";
+      newPinCode.value = "";
+      setTopicStatus("Neue " + (requestedMode === "write" ? "Schreib-PIN" : "Nur-Lese-PIN") + " angelegt – sofort in dieser Sitzung per „Bereich sperren“ & neuem Login testbar.", "ok");
+      renderAllTopicViews();
+    });
+
+    btnExportTopicVault.addEventListener("click", async () => {
+      await persistTopicVaultInMemory();
+      topicExportOut.style.display = "block";
+      topicExportOut.value = "const TOPIC_VAULT_PAYLOAD = " + JSON.stringify(currentTopicVault) + ";";
+      topicExportOut.select();
     });
 
     if (window.location.hash === "#autor") {
