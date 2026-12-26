@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bürokratie-Bändiger 130 (1/7) · Burn-ID k26c26-s2 – Burn.tips UG</title>
+  <style>
+    :root {
+      --paper-bg: #FBF8F1;
+      --sheet-bg: #FFFDF9;
+      --crimson: #7A1B21;
+      --crimson-mid: #8B1E24;
+      --crimson-soft: #F6EAEB;
+      --ink: #2B1B1B;
+      --ink-muted: #665452;
+      --line: #E2D8C8;
+      --slot-bg: #F3ECE0;
+      --slot-border: #CBBBA4;
+      --blank-bg: #EBE3D5;
+      --blank-border: #D2C5B1;
+      --unlocked-bg: #FBF0F0;
+      --unlocked-border: #A8444A;
+      --ok: #1E5A3A;
+      --ok-bg: #EDF6F0;
+      --font-serif: "Lora", "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper-bg);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* === Sticky Steuerleiste (Fensterbrief-Switch & PIN-Tresor) === */
+    .control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 248, 241, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-sans);
+    }
+
+    .control-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mode-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background: #EFE8DB;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      max-width: 100%;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn:hover {
+      color: var(--ink);
+    }
+
+    .mode-btn.locked {
+      opacity: 0.72;
+    }
+
+    .mode-btn.locked:hover {
+      opacity: 1;
+      color: var(--crimson);
+    }
+
+    .mode-btn.active {
+      background: var(--crimson);
+      color: #FFFFFF;
+      opacity: 1;
+      box-shadow: 0 1px 3px rgba(43, 27, 27, 0.18);
+    }
+
+    .vault-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pin-form {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pin-input {
+      width: 112px;
+      padding: 6px 10px;
+      border: 1px solid var(--slot-border);
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .pin-input:focus {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 2px rgba(122, 27, 33, 0.12);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--crimson);
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #611419;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--crimson);
+      border-color: var(--slot-border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .vault-status {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      display: none;
+    }
+
+    .vault-status.visible {
+      display: block;
+    }
+
+    .vault-status.error {
+      color: var(--crimson);
+    }
+
+    .vault-status.ok {
+      color: var(--ok);
+    }
+
+    /* === Dokument-Blatt === */
+    .page-wrap {
+      max-width: 880px;
+      margin: 28px auto 56px;
+      padding: 0 16px;
+    }
+
+    .sheet {
+      background: var(--sheet-bg);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 30px rgba(43, 27, 27, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sheet-top-bar {
+      height: 6px;
+      background: var(--crimson);
+      width: 100%;
+    }
+
+    .sheet-inner {
+      padding: 40px 48px 36px;
+    }
+
+    /* === Kopf === */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    .doc-kicker {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin: 0 0 6px;
+    }
+
+    .doc-title {
+      font-size: 29px;
+      font-weight: 400;
+      line-height: 1.22;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .doc-subtitle {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .ribbon-tag {
+      background: var(--crimson);
+      color: #FFFFFF;
+      padding: 9px 18px;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      margin-right: -48px;
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    .ribbon-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    /* === Fensterbrief-Kopfblock === */
+    .envelope-box {
+      background: var(--paper-bg);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--crimson);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+
+    .envelope-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    .envelope-label {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    .envelope-badge {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      gap: 9px 16px;
+      font-size: 14.5px;
+      align-items: baseline;
+    }
+
+    .meta-key {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .meta-val {
+      color: var(--ink);
+    }
+
+    .code-pill {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: #EFE8DB;
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    /* === Thronende Gesamtzusammenfassung (über der kompletten Kontakthistorie) === */
+    .crown-summary {
+      background: #FFFBF4;
+      border: 1.5px solid var(--crimson);
+      border-top: 5px solid var(--crimson);
+      padding: 22px 26px 20px;
+      margin-bottom: 34px;
+      box-shadow: 0 4px 16px rgba(122, 27, 33, 0.06);
+    }
+
+    .crown-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .crown-title {
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--crimson);
+      margin: 0;
+    }
+
+    .crown-rev {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .crown-principle {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+    }
+
+    .crown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-sans);
+    }
+
+    .crown-stat {
+      background: var(--paper-bg);
+      border: 1px solid var(--line);
+      padding: 9px 12px;
+      border-radius: 4px;
+    }
+
+    .crown-stat-k {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .crown-stat-v {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .crown-stat-v.solved {
+      color: var(--ok);
+    }
+
+    /* === Fensterbrief Inline Slots (3 Zustände) === */
+    .fb-slot {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--slot-bg);
+      border-bottom: 1px dashed var(--slot-border);
+      color: var(--ink);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .fb-slot[data-mode="functional"]::before {
+      content: "▪ ";
+      color: var(--crimson-mid);
+      font-size: 0.8em;
+      opacity: 0.7;
+    }
+
+    /* Modus 2: Echter Lückentext — NICHTS erscheint, nur der leere Hintergrund */
+    .fb-slot[data-mode="blank"] {
+      display: inline-block;
+      vertical-align: -0.22em;
+      height: 1.24em;
+      padding: 0;
+      background: var(--blank-bg);
+      border: 1px solid var(--blank-border);
+      border-radius: 3px;
+      user-select: none;
+    }
+
+    .fb-slot[data-mode="blank"][data-w="sm"] { width: 9.5em; }
+    .fb-slot[data-mode="blank"][data-w="md"] { width: 15em; }
+    .fb-slot[data-mode="blank"][data-w="lg"] { width: 22em; max-width: 100%; }
+
+    /* Modus 3: Entschlüsselter Klartext (hinter PIN) */
+    .fb-slot[data-mode="unlocked"] {
+      background: var(--unlocked-bg);
+      border-bottom: 1.5px solid var(--unlocked-border);
+      color: #4A0D12;
+      font-weight: 600;
+    }
+
+    /* === Abschnitte & Chronologische Kontakthistorie === */
+    section {
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--crimson);
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    h2 .sec-tag {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+    }
+
+    ul, ol {
+      margin: 0 0 12px;
+      padding-left: 22px;
+      font-size: 15.5px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      border-left: 2px solid var(--line);
+      margin-left: 6px;
+    }
+
+    .entry {
+      position: relative;
+      background: #FFFEFC;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 18px 22px 16px;
+      margin-bottom: 18px;
+    }
+
+    .entry::before {
+      content: "";
+      position: absolute;
+      left: -32px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 2px solid var(--sheet-bg);
+      box-shadow: 0 0 0 1px var(--crimson);
+    }
+
+    .entry.status-entry::before {
+      background: var(--ok);
+      box-shadow: 0 0 0 1px var(--ok);
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #EFE8DB;
+    }
+
+    .entry-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .entry-meta {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .meta-pill {
+      background: var(--paper-bg);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .meta-pill.crimson {
+      background: var(--crimson-soft);
+      border-color: #DFC0C3;
+      color: var(--crimson);
+    }
+
+    .meta-pill.ok {
+      background: var(--ok-bg);
+      border-color: #B9DEC7;
+      color: var(--ok);
+    }
+
+    .quote-box {
+      margin: 14px 0;
+      padding: 14px 18px;
+      background: var(--paper-bg);
+      border-left: 3px solid var(--crimson);
+      font-style: italic;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+
+    .quote-note {
+      display: block;
+      margin-top: 7px;
+      font-style: normal;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .mail-block {
+      margin: 8px 0;
+      padding: 10px 14px;
+      background: var(--paper-bg);
+      border-radius: 4px;
+      border: 1px solid #EAE2D3;
+      font-size: 15px;
+    }
+
+    .mail-label {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--crimson);
+      margin-bottom: 4px;
+    }
+
+    /* === Honorar-Tabelle === */
+    table.fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 14.5px;
+    }
+
+    table.fee-table th {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1.5px solid var(--crimson);
+      background: var(--paper-bg);
+    }
+
+    table.fee-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    table.fee-table th.num,
+    table.fee-table td.num {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.fee-table tr.total-row td {
+      border-top: 1.5px solid var(--crimson);
+      border-bottom: 2px solid var(--crimson);
+      font-weight: 700;
+      background: var(--paper-bg);
+    }
+
+    .rule-note {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: var(--paper-bg);
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+
+    /* === Architektur- & Datenschutz-Pitch (1-%-Datenspur) === */
+    .pitch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .pitch-card {
+      background: var(--paper-bg);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--crimson);
+      padding: 14px 16px;
+      border-radius: 3px;
+    }
+
+    .pitch-card h3 {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--crimson);
+      margin: 0 0 7px;
+    }
+
+    .pitch-card p {
+      font-size: 13.8px;
+      line-height: 1.55;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* === Vertraulicher Tresor-Anhang === */
+    .vault-section {
+      border: 1px dashed var(--slot-border);
+      background: var(--paper-bg);
+      padding: 18px 22px;
+      border-radius: 4px;
+    }
+
+    .vault-section.unlocked {
+      border-style: solid;
+      border-color: var(--unlocked-border);
+      background: var(--unlocked-bg);
+    }
+
+    .vault-locked-msg {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .vault-decrypted-text {
+      display: none;
+      margin: 0;
+      font-size: 15px;
+      color: #4A0D12;
+    }
+
+    .vault-section.unlocked .vault-locked-msg {
+      display: none;
+    }
+
+    .vault-section.unlocked .vault-decrypted-text {
+      display: block;
+    }
+
+    /* === Fußzeile === */
+    .sheet-footer {
+      background: var(--crimson);
+      color: #FFFFFF;
+      padding: 16px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .sheet-footer a {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .author-trigger {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.9);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .author-trigger:hover {
+      background: rgba(255,255,255,0.14);
+    }
+
+    /* === Lokales Autor-Werkzeug Modal === */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 27, 27, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      font-family: var(--font-sans);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--sheet-bg);
+      border: 1px solid var(--line);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      color: var(--crimson);
+      font-size: 17px;
+    }
+
+    .modal-card p {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .modal-card textarea,
+    .modal-card input[type="text"] {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 9px 10px;
+      border: 1px solid var(--slot-border);
+      border-radius: 4px;
+      margin-bottom: 12px;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 740px) {
+      .mode-group {
+        border-radius: 12px;
+        width: 100%;
+        justify-content: center;
+        gap: 4px;
+      }
+      .mode-btn {
+        border-radius: 8px;
+        white-space: normal;
+        text-align: center;
+        flex: 1 1 auto;
+      }
+      .sheet-inner {
+        padding: 26px 20px 24px;
+      }
+      .doc-header {
+        flex-direction: column;
+      }
+      .ribbon-tag {
+        margin-right: 0;
+        align-self: flex-start;
+        text-align: left;
+      }
+      .meta-grid {
+        grid-template-columns: 1fr;
+        gap: 3px 0;
+      }
+      .meta-key {
+        margin-top: 8px;
+      }
+      .crown-grid,
+      .pitch-grid {
+        grid-template-columns: 1fr;
+      }
+      .sheet-footer {
+        padding: 14px 20px;
+      }
+    }
+
+    /* === Druckansicht === */
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      .control-bar,
+      .author-trigger,
+      .modal-backdrop {
+        display: none !important;
+      }
+      .page-wrap {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+      }
+      .sheet {
+        border: none;
+        box-shadow: none;
+      }
+      .sheet-inner {
+        padding: 14px 18px;
+      }
+      .ribbon-tag {
+        margin-right: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .sheet-top-bar,
+      .sheet-footer,
+      .envelope-box,
+      .crown-summary,
+      .pitch-card,
+      .fb-slot {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- === Steuerleiste: Fensterbrief-Switch & PIN-Tresor === -->
+  <div class="control-bar" role="region" aria-label="Fensterbrief-Ansicht und PIN-Tresor">
+    <div class="control-inner">
+      <div class="mode-group" role="group" aria-label="Darstellungsmodus der persönlichen Daten">
+        <button type="button" class="mode-btn active" id="btnModeFunctional" data-target="functional">
+          Funktionsbeschreibung
+        </button>
+        <button type="button" class="mode-btn" id="btnModeBlank" data-target="blank">
+          Echter Lückentext
+        </button>
+        <button type="button" class="mode-btn locked" id="btnModeUnlocked" data-target="unlocked" title="Zum Entsperren Test-PIN 2612 eingeben">
+          Klartext (Test-PIN 2612)
+        </button>
+      </div>
+
+      <div class="vault-controls">
+        <form class="pin-form" id="pinForm" autocomplete="off">
+          <input
+            type="password"
+            inputmode="numeric"
+            id="pinInput"
+            class="pin-input"
+            placeholder="PIN"
+            aria-label="PIN zum Freischalten der Klartextdaten"
+            maxlength="24"
+          />
+          <button type="submit" class="btn" id="btnUnlock">Entsperren</button>
+          <button type="button" class="btn btn-ghost" id="btnLock" style="display:none;">Sperren</button>
+        </form>
+        <button type="button" class="btn btn-ghost" id="btnPrint" title="Aktuelle Ansicht drucken oder als PDF sichern">Drucken</button>
+      </div>
+    </div>
+    <div class="vault-status" id="vaultStatus" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- === Dokument-Blatt === -->
+  <main class="page-wrap">
+    <article class="sheet">
+      <div class="sheet-top-bar"></div>
+      <div class="sheet-inner">
+
+        <!-- Kopf -->
+        <header class="doc-header">
+          <div>
+            <p class="doc-kicker">Bürokratie-Bändiger 130 (1/7) · Fortlaufendes Gesamtprotokoll</p>
+            <h1 class="doc-title">Schalter statt App-Spirale</h1>
+            <p class="doc-subtitle">Barrierefreie Briefzustellung nach automatisierter Nicht-Antwort · Fensterbrief-Referenz k26c26-s2</p>
+          </div>
+          <div class="ribbon-tag">
+            Souveränität
+            <span class="ribbon-sub">k26c26-s2</span>
+          </div>
+        </header>
+
+        <!-- Fensterbrief-Kopfblock -->
+        <div class="envelope-box" aria-label="Fensterbrief-Kopfdaten">
+          <div class="envelope-head">
+            <span class="envelope-label">Fensterbrief · Mandatsdaten</span>
+            <span class="envelope-badge" id="modeIndicator">Ansicht: Abstrakte Funktionsbeschreibung (öffentlich)</span>
+          </div>
+          <div class="meta-grid">
+            <div class="meta-key">Burn-ID (weltweit eindeutig)</div>
+            <div class="meta-val">
+              <span class="code-pill">k26c26-s2</span>
+              <span style="color: var(--ink-muted); font-size: 13px;"> (k26c26 = 26.12.2026 · s = Souveränität · 2 = erste Nummer in Base 34)</span>
+            </div>
+
+            <div class="meta-key">Protokollstand</div>
+            <div class="meta-val">Fortschreibung nach 4 dokumentierten Kontakten (07.12.–11.12.2026) · Abschlussvermerk 14.12.2026</div>
+
+            <div class="meta-key">Mandant</div>
+            <div class="meta-val">
+              <span class="fb-slot" data-key="mandant_name" data-burn-id="k26c26-d2" data-w="md" data-functional="Versicherter mit amtlich anerkannter Behinderung (Privatmandat)"></span>
+            </div>
+
+            <div class="meta-key">Wohnort / Region</div>
+            <div class="meta-val">
+              <span class="fb-slot" data-key="mandant_ort" data-burn-id="k26c26-d3" data-w="sm" data-functional="Wohnort im Einzugsgebiet einer Regional-Geschäftsstelle"></span>
+            </div>
+
+            <div class="meta-key">Rückkanal Mandant</div>
+            <div class="meta-val">
+              <span class="fb-slot" data-key="mandant_kontakt" data-burn-id="k26c26-d4" data-w="lg" data-functional="Verifizierter direkter Rückkanal (Telefon &amp; E-Mail)"></span>
+            </div>
+
+            <div class="meta-key">Gegenstelle</div>
+            <div class="meta-val">
+              <span class="fb-slot" data-key="kasse_filiale" data-burn-id="k26c26-d5" data-w="lg" data-functional="Gesetzliche Krankenkasse (AOK) – erreichbare Geschäftsstelle mit persönlichem Schalter"></span>
+            </div>
+
+            <div class="meta-key">Vorgangs- / Kassenzeichen</div>
+            <div class="meta-val">
+              <span class="fb-slot" data-key="kasse_nummer" data-burn-id="k26c26-d6" data-w="sm" data-functional="Versichertennummer / Vorgangsreferenz"></span>
+            </div>
+
+            <div class="meta-key">Beratung &amp; Protokoll</div>
+            <div class="meta-val">Burn.tips UG (haftungsbeschränkt) · Joseph Gaßner</div>
+          </div>
+        </div>
+
+        <!-- === ÜBER ALLEM THRONENDE GESAMTZUSAMMENFASSUNG === -->
+        <section class="crown-summary" aria-label="Aktuelle Gesamtzusammenfassung">
+          <div class="crown-top">
+            <h2 class="crown-title" style="border:none; padding:0; margin:0;">Aktuelle Gesamtzusammenfassung</h2>
+            <span class="crown-rev">Fassung 4 · ersetzt Fassungen 1–3</span>
+          </div>
+          <p class="crown-principle">
+            <strong>Prinzip Gesamtwerk:</strong> Diese Zusammenfassung thront über dem gesamten Protokoll. Sie wird nach jedem neuen Kontakt vollständig auf Basis aller nachfolgenden Einträge neu geschrieben und ersetzt die vorherige Fassung – damit der aktuelle Stand selbst über den allerersten Terminlink sofort ablesbar bleibt.
+          </p>
+
+          <p>
+            <strong>Kernlage:</strong> Der Mandant (<span class="fb-slot" data-key="mandant_name" data-burn-id="k26c26-d2" data-w="md" data-functional="Versicherter mit anerkannter Behinderung"></span>) konnte die AOK-App aufgrund seiner Einschränkung (<span class="fb-slot" data-key="mandant_behinderung" data-burn-id="k26c26-d7" data-w="lg" data-functional="behinderungsbedingte Unmöglichkeit der App-Bedienung"></span>) nicht nutzen, erhielt aber laufend automatische Pflicht-Erinnerungen und nach abgeschaltetem regulärem E-Mail-Kanal nur die kalte Nicht-Antwort <em>„Problem im Rechenzentrum gemeldet. Fall erledigt.“</em>
+          </p>
+          <p>
+            <strong>Umgesetzte Lösung (Spielfeldwechsel):</strong> Statt weiterer digitaler Eskalation erfolgte in der Erstberatung (07.12.2026) der Strategiewechsel auf ein ruhiges, anklagefreies Gespräch am persönlichen Schalter bei <span class="fb-slot" data-key="kasse_kurz" data-burn-id="k26c26-d8" data-w="md" data-functional="der nächstgelegenen vollwertigen AOK-Geschäftsstelle"></span>. Zwei schriftliche Verständnisfragen (09.12. und 10.12.2026) klärten Rückfall-Verhalten und Zurückhaltung bei Plan B; im abschließenden 7-Minuten-Telefonat (11.12.2026) wurde der Gesprächseinstieg festgezurrt.
+          </p>
+          <p style="margin-bottom:0;">
+            <strong>Ergebnis:</strong> Bei der persönlichen Vorsprache (<span class="fb-slot" data-key="schalter_termin" data-burn-id="k26c26-d9" data-w="md" data-functional="persönlicher Schaltertermin"></span>, <span class="fb-slot" data-key="schalter_person" data-burn-id="k26c26-da" data-w="md" data-functional="zuständige Sachbearbeitung am Schalter"></span>) wurde die Zustellung verbindlich auf barrierefreie Briefpost umgestellt und die digitale Erinnerungs-Schleife beendet. <strong>Das Problem ist verbindlich vom Tisch; es bestehen keine offenen Punkte.</strong>
+          </p>
+
+          <div class="crown-grid">
+            <div class="crown-stat">
+              <span class="crown-stat-k">Status</span>
+              <span class="crown-stat-v solved">Verbindlich gelöst</span>
+            </div>
+            <div class="crown-stat">
+              <span class="crown-stat-k">Kontakte im Protokoll</span>
+              <span class="crown-stat-v">1 Video · 2 E-Mails · 1 Telefonat</span>
+            </div>
+            <div class="crown-stat">
+              <span class="crown-stat-k">Gesamt-Zahlbetrag</span>
+              <span class="crown-stat-v">130,00 € (90 € + 40 €)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- === CHRONOLOGISCHE KONTAKTHISTORIE (FIKTIVE VERGANGENHEITSDATEN) === -->
+        <section>
+          <h2>Chronologische Kontakthistorie <span class="sec-tag">07.12. – 14.12.2026</span></h2>
+          <p style="font-size:14.5px; color:var(--ink-muted); margin-bottom:18px;">
+            Alle Zeitangaben unten bilden den typisierten Ablauf eines realen Mandats mit fiktiven Kontaktzeiten in der Vergangenheit ab. Jeder neue Kontakt wurde nahtlos angehängt und hat die Gesamtzusammenfassung oben vollständig aktualisiert.
+          </p>
+
+          <div class="timeline">
+
+            <!-- Kontakt 1: Videotelefonie -->
+            <article class="entry">
+              <div class="entry-head">
+                <h3 class="entry-title">Kontakt 1 · Erstberatung per Videotelefonie</h3>
+                <div class="entry-meta">
+                  <span class="meta-pill">Mo, 07.12.2026 · 10:00–10:45 Uhr</span>
+                  <span class="meta-pill crimson">45 Min · 90 €</span>
+                </div>
+              </div>
+              <p>
+                <strong>Ausgangsbefund (Live-Aufnahme):</strong> Regelmäßige automatisierte E-Mails der AOK (<em>„Erneute Erinnerung: Wichtige Nachricht in Ihrem Postfach!“</em>). Die App ist für den Mandanten aufgrund seiner Barriere (<span class="fb-slot" data-key="mandant_behinderung" data-burn-id="k26c26-d7" data-w="lg" data-functional="behinderungsbedingte Unmöglichkeit der App-Bedienung"></span>) nicht zugänglich. Reguläre E-Mail-Adresse abgeschaltet; Standard-Chat blockiert komplexe Sachverhalte.
+              </p>
+              <p>
+                Ein eigener Vorfeld-Versuch über ein offiziell nicht mehr gelistetes, technisch noch aktives Postfach (<span class="fb-slot" data-key="kasse_postfach" data-burn-id="k26c26-db" data-w="md" data-functional="abgekündigtes, technisch noch aktives Postfach"></span>) lieferte nach einer Woche die leere Textbaustein-/KI-Antwort <em>„Problem im Rechenzentrum gemeldet. Fall erledigt.“</em> – zwei Tage später folgte die nächste Zwangserinnerung.
+              </p>
+              <p>
+                <strong>Erarbeitete Strategie (Spielfeldwechsel):</strong> Kein Paragrafen-Duell, kein weiteres Callcenter-Pingpong. Stattdessen persönliche Vorsprache in einer vollwertigen Geschäftsstelle (<span class="fb-slot" data-key="kasse_kurz" data-burn-id="k26c26-d8" data-w="md" data-functional="erreichbare AOK-Geschäftsstelle mit persönlichem Schalter"></span>) mit Ausweis, Gesundheitskarte und Nachweisen (<span class="fb-slot" data-key="nachweis_dokument" data-burn-id="k26c26-dc" data-w="lg" data-functional="amtlicher Nachweis plus Ausdruck der Rechenzentrums-Antwort"></span>).
+              </p>
+              <div class="quote-box">
+                „Ich bin jetzt hier. Aufgrund meiner Behinderung kann ich die AOK-App nicht öffnen. Ich bekomme aber regelmäßig wichtige Hinweise, die ich schlicht nicht erfüllen kann. Was machen wir jetzt?“
+                <span class="quote-note">
+                  Haltung: Karten offen auf den Tisch, keine Anklage, kein erhobener Zeigefinger. Optionaler menschlicher Eisbrecher: „Wollen wir uns jetzt regelmäßig hier treffen? Rein beruflich, selbstverständlich.“
+                </span>
+              </div>
+              <p style="margin-bottom:0; font-size:14px; color:var(--ink-muted);">
+                <em>Protokoll-Fortschreibung:</em> Erstfassung der Gesamtzusammenfassung erstellt; dieser Link bleibt dauerhaft aktuell.
+              </p>
+            </article>
+
+            <!-- Kontakt 2: E-Mail-Austausch 1 -->
+            <article class="entry">
+              <div class="entry-head">
+                <h3 class="entry-title">Kontakt 2 · E-Mail-Austausch 1 (Verständnisfrage)</h3>
+                <div class="entry-meta">
+                  <span class="meta-pill">Mi, 09.12.2026 · 14:18 / 14:42 Uhr</span>
+                  <span class="meta-pill crimson">~4 Min · Teil Nachlauf (40 €)</span>
+                </div>
+              </div>
+              <div class="mail-block">
+                <span class="mail-label">Frage Mandant · 14:18 Uhr</span><br />
+                Was mache ich, wenn man mich am Schalter einfach wieder an die Hotline verweist oder mir einen späten Folgetermin in mehreren Wochen anbietet?
+              </div>
+              <div class="mail-block">
+                <span class="mail-label">Antwort Beratung · 14:42 Uhr</span><br />
+                Ruhig und freundlich vor Ort bleiben und auf die laufenden wöchentlichen „wichtigen Hinweise“ verweisen, die keinen Aufschub dulden. Entweder sofortige Umstellung auf Briefpost im System erbitten oder eine kurze schriftliche Bestätigung der persönlichen Vorsprache mit Datum und Namen der Ansprechperson (<span class="fb-slot" data-key="schalter_person" data-burn-id="k26c26-da" data-w="md" data-functional="Sachbearbeitung am persönlichen Schalter"></span>) mitnehmen.
+              </div>
+              <p style="margin-bottom:0; font-size:14px; color:var(--ink-muted);">
+                <em>Protokoll-Fortschreibung:</em> Rückfall-Verhalten ergänzt; Gesamtzusammenfassung oben als Fassung 2 neu geschrieben.
+              </p>
+            </article>
+
+            <!-- Kontakt 3: E-Mail-Austausch 2 -->
+            <article class="entry">
+              <div class="entry-head">
+                <h3 class="entry-title">Kontakt 3 · E-Mail-Austausch 2 (Verständnisfrage)</h3>
+                <div class="entry-meta">
+                  <span class="meta-pill">Do, 10.12.2026 · 09:05 / 09:27 Uhr</span>
+                  <span class="meta-pill crimson">~4 Min · Teil Nachlauf (40 €)</span>
+                </div>
+              </div>
+              <div class="mail-block">
+                <span class="mail-label">Frage Mandant · 09:05 Uhr</span><br />
+                Soll ich am Schalter gleich erwähnen, dass ich über das alte E-Mail-Postfach abgespeist wurde und notfalls an den Vorstand schreibe?
+              </div>
+              <div class="mail-block">
+                <span class="mail-label">Antwort Beratung · 09:27 Uhr</span><br />
+                Ausdrücklich nein. Wer mit Eskalation eröffnet, drückt das Gegenüber reflexartig zurück in den Abwehr- und Textbaustein-Modus. Der Ausdruck der Rechenzentrums-Antwort liegt still auf dem Tisch, falls Rückfragen kommen. Juristische Zähne und Vorstandsbeschwerde bleiben sauber als Plan B in der Schublade.
+              </div>
+              <p style="margin-bottom:0; font-size:14px; color:var(--ink-muted);">
+                <em>Protokoll-Fortschreibung:</em> Eskalations-Disziplin festgehalten; Gesamtzusammenfassung oben als Fassung 3 neu geschrieben.
+              </p>
+            </article>
+
+            <!-- Kontakt 4: Abschließende Telefonie -->
+            <article class="entry">
+              <div class="entry-head">
+                <h3 class="entry-title">Kontakt 4 · Abschließende Telefonie (Finalisierung)</h3>
+                <div class="entry-meta">
+                  <span class="meta-pill">Fr, 11.12.2026 · 11:30–11:37 Uhr</span>
+                  <span class="meta-pill crimson">7 Min · Abschluss Nachlauf (40 €)</span>
+                </div>
+              </div>
+              <p>
+                <strong>Gesprächsinhalt:</strong> Einmaliger ruhiger Trockenlauf des Eröffnungssatzes für den geplanten Besuch (<span class="fb-slot" data-key="schalter_termin" data-burn-id="k26c26-d9" data-w="md" data-functional="persönlicher Schaltertermin"></span>). Klare Definition des Wunsch-Ergebnisses: (1) dauerhafte Umstellung auf barrierefreie Briefpost, (2) Abschaltung der automatischen wöchentlichen E-Mail-Erinnerungen, (3) kurzer Nachweis für die eigene Ablage.
+              </p>
+              <p style="margin-bottom:0; font-size:14px; color:var(--ink-muted);">
+                <em>Protokoll-Fortschreibung:</em> Strategie komplett festgezurrt; 20-Minuten-Nachlauf (40 €) abgeschlossen; Gesamtzusammenfassung oben als Fassung 4 neu geschrieben.
+              </p>
+            </article>
+
+            <!-- Ergebnis-Vermerk -->
+            <article class="entry status-entry">
+              <div class="entry-head">
+                <h3 class="entry-title">Ergebnis-Vermerk · Umsetzung am Schalter</h3>
+                <div class="entry-meta">
+                  <span class="meta-pill">Mo, 14.12.2026</span>
+                  <span class="meta-pill ok">Verbindlich gelöst</span>
+                </div>
+              </div>
+              <p style="margin-bottom:0;">
+                Kurze Rückmeldung nach persönlicher Vorsprache bei <span class="fb-slot" data-key="kasse_kurz" data-burn-id="k26c26-d8" data-w="md" data-functional="der zuständigen AOK-Geschäftsstelle"></span> (<span class="fb-slot" data-key="schalter_person" data-burn-id="k26c26-da" data-w="md" data-functional="Sachbearbeitung am Schalter"></span>): Barrierefreie Briefzustellung im System hinterlegt, digitale Erinnerungs-Schleife beendet. <strong>Das Problem ist verbindlich vom Tisch.</strong>
+              </p>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- === ABRECHNUNG & SPIELREGELN === -->
+        <section>
+          <h2>Abrechnung, Transparenz &amp; Spielregeln <span class="sec-tag">Zahlbetrag 130 €</span></h2>
+          <table class="fee-table">
+            <thead>
+              <tr>
+                <th>Beratungsauftrag</th>
+                <th>Leistungsumfang &amp; Kontakte</th>
+                <th class="num">Zahlbetrag</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Erstberatung</strong><br /><span style="color:var(--ink-muted); font-size:13px;">45 Minuten</span></td>
+                <td>Kontakt 1 (07.12.2026): Videotelefonie mit Live-Lösungssuche und integriertem Gesamtprotokoll (50/50-Versprechen: 45 € vorab, 45 € nach voller Zufriedenheit).</td>
+                <td class="num">90,00 €</td>
+              </tr>
+              <tr>
+                <td><strong>Optionaler Nachlauf</strong><br /><span style="color:var(--ink-muted); font-size:13px;">20 Minuten (virtuell)</span></td>
+                <td>Kontakte 2–4 (09.12.–11.12.2026): 2 schriftliche Verständnisfragen + 7-Minuten-Telefonat inkl. Fortschreibung und neuer Gesamtzusammenfassung (100 % vorab).</td>
+                <td class="num">40,00 €</td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="2">Echter Gesamt-Zahlbetrag · Referenz: <span class="fb-slot" data-key="zahlungs_ref" data-burn-id="k26c26-dd" data-w="sm" data-functional="Zahlungsreferenz / Buchungscode"></span></td>
+                <td class="num">130,00 €</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="rule-note">
+            <strong>Eiserne Spielregeln:</strong> Jeder Betrag wird vorher verbindlich genannt – ohne zusätzliche Steuern, Abgaben oder Auslagen. Für einen laufenden Termin kommt niemals etwas nach. Beim 50/50-Versprechen gilt die zweite Hälfte alternativ durch einen substantiierten Verbesserungsvorschlag als vergütet. Rabatt gibt es nie; wer nicht alles allein tragen will oder kann, nutzt die offene Abschlagszahlung von 45 € durch einen Sponsor (mit abstrakter Funktionsbeschreibung als Bauchbinde und eigenem QR-Code – in diesem Fall nicht in Anspruch genommen).
+          </div>
+        </section>
+
+        <!-- === DATENSCHUTZ- & FENSTERBRIEF-ARCHITEKTUR (NEUER PITCH) === -->
+        <section>
+          <h2>Fensterbrief-Architektur &amp; 1-%-Datenspur <span class="sec-tag">Fensterbrief-Prinzip</span></h2>
+          <div class="pitch-grid">
+            <div class="pitch-card">
+              <h3>1. Die 1-%-Datenspur</h3>
+              <p>
+                Ob aus einem typischen Handyfoto, 100 GB deutscher Wikipedia oder 1 TB Kanzleibestand – am Ende bleibt genau ein Prozent echte Datenspur übrig; der Rest ist bloßer Ballast.
+              </p>
+            </div>
+            <div class="pitch-card">
+              <h3>2. Physische Trennung</h3>
+              <p>
+                Was über eigene Burn-IDs getrennt als Vokabeltabelle auf USB-Stick oder SD-Karte liegt und physisch nicht im Zugriff ist, rechnet auch die stärkste KI mit tausend Rechenzentren und hundert Jahren Zeit nicht aus – weil sich nicht knacken lässt, was gar nicht da ist.
+              </p>
+            </div>
+            <div class="pitch-card">
+              <h3>3. Überflussinformation</h3>
+              <p>
+                Wer sich nur versteckt, wird trotzdem über seine Kontakte errechnet. Echten Schutz bringt erst die Kombination aus bereinigtem Fließtext und gezieltem Rauschen, in dem die echte Spur spurlos untergeht.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- === VERTRAULICHER TRESOR-ANHANG (NUR PER PIN) === -->
+        <section>
+          <h2>Vertraulicher Tresor-Anhang <span class="sec-tag">PIN-geschützt</span></h2>
+          <div class="vault-section" id="vaultSection">
+            <p class="vault-locked-msg">
+              Dieser Abschnitt enthält personenbezogene Klartext-Notizen zur Burn-ID <strong>k26c26-s2</strong> und liegt in dieser Demo-Fassung ausschließlich authentifiziert verschlüsselt im HTML vor. Zum Freischalten der erkennbaren Fantasiedaten bitte oben die PIN eingeben.
+            </p>
+            <p class="vault-decrypted-text" id="vaultDecryptedText"></p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Fußzeile im Roter-Kupferstich-Stil -->
+      <footer class="sheet-footer">
+        <span>Menschliche Intelligenz · Burn.tips UG (haftungsbeschränkt) · <a href="https://burn.tips" target="_blank" rel="noopener">Burn.tips</a></span>
+        <button type="button" class="author-trigger" id="btnAuthorTool" title="Lokal neuen verschlüsselten Tresor-Block erzeugen">Tresor-Werkzeug</button>
+      </footer>
+    </article>
+  </main>
+
+  <!-- === Optionales Autor-Werkzeug (100% lokal im Browser) === -->
+  <div class="modal-backdrop" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorModalTitle">
+    <div class="modal-card">
+      <h3 id="authorModalTitle">Lokales Tresor-Werkzeug (für künftige Burn-IDs)</h3>
+      <p>
+        Hier kannst du direkt im Browser einen neuen verschlüsselten <code>VAULT_PAYLOAD</code>-Block für das nächste Protokoll (z. B. <code>k26c26-s3</code>) erzeugen. Nichts verlässt dein Gerät.
+      </p>
+      <label style="font-size:12.5px; font-weight:600; display:block; margin-bottom:4px;">Neue PIN:</label>
+      <input type="text" id="genPin" value="" placeholder="z. B. 4829" />
+      <label style="font-size:12.5px; font-weight:600; display:block; margin-bottom:4px;">Klartext-Daten (JSON für alle data-key Felder + tresor_notiz):</label>
+      <textarea id="genJson" rows="9"></textarea>
+      <label style="font-size:12.5px; font-weight:600; display:block; margin-bottom:4px;">Fertiger verschlüsselter Block (zum Einsetzen bei const VAULT_PAYLOAD = ...):</label>
+      <textarea id="genOut" rows="4" readonly placeholder="Auf „Verschlüsseln“ klicken..."></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnAuthorClose">Schließen</button>
+        <button type="button" class="btn" id="btnAuthorEncrypt">Verschlüsseln</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // =========================================================================
+    // Fest codierter, authentifiziert verschlüsselter Klartext-Tresor (k26c26-s2)
+    // Kein Klartext und keine PIN im HTML-Quelltext vorhanden.
+    // =========================================================================
+    const VAULT_PAYLOAD = {"v":1,"alg":"PBKDF2-HMAC-SHA256/HMAC-CTR-EtM","iter":30000,"salt":"xPTLWpsAAyeF84gkSOSYvw==","nonce":"If/aLsKK3rmozxApZ0hLaA==","ct":"9eYoDtycxG8PqXGRqfpNJnX4Wvb2WQ05A1HpjRlutHqwR7rvpgbK91k82O4VlXDtGR+tepdXbJHl4YQ1+AyqXkB4bh/vy4ovacELHm/wiR04VM5aGniHqcoIHehzzt3DucFvnFJP+IhOsho8F+mMlYqt5GWM5GRaaTk80CptC4XzAwHVDIKbgkxg6xAbkmvA0xr16uG6v1PbGKYniM6JWQtxMvtYuzcO7Ut1nqwMDTfuX392MT557jfNACPXBNbA9fPt0p5fDJXY7YrwRUTHrVqEocBsQCT66OMrKbHzfoI8+ubdbuJwjjyRRtMogdZevcpDTYomw2jw9L8NrdpKqSp6++U2qdmSOeB8nuoNdKSCnCJGox1EbSIz7aW6h2ZnU0SlHIGLWEYXS0G9zkEFyPf50p8LEdYgOW0fg8tgBq/WbKzqIDs2TFb5EydolskYI1dKUfP7PeWcXckYZqDA8Qzm5Cw4KQAlmu2TXHV7AqMCsVYnKfF+MuJnpelWiK2+BYO/nPXpRYi4D0hEEOo7Zi5NZQmGWJuXiNjmlKLI3a3E7KWqxkFC1f8EtJUZ479SazdXXCK9nqt0ROr+02t/jFwcILqZTaQg+x2Nxnjl2zC5Q9wBWN3769tgtWu+FZFWwh8dUdUXqHhA9zr/QCCyZtWZciZgSANVhlT7Hn6Po2NCevpuB1VEjqTwMAasiLoqWxW5oayX3q3WbHz1LDjyjRtuLlE9PRljHJfYvzx9ud5pX0tx6l7OViX0OT1/ktXrBepIXAuOYoHy709m0yg07Ym0JOUrLi7WKae/4BHwesZ7Z1qLERqA0MjawfG3OZ4MUr1AZNxOlNK9CRzSAIAwDuIy1+HL3srOyW0o1NVtyTiuM+VJyiOVZSCXEuYtbReRIz4QSzPOUEaW5rvlttH14/zhTRN95mfurtY9kg7vBmc4Lp1DByHbsqaE8RPAQLeE/AD1JxmIB7DzZYDAVdiGDQdUAdMdUrr8ZcLqXCV21srBO1g9YlAzi7Vd3uQA9Ghbd9+PT1MdpVld0NbE4KX8+1G6pBxVe9pB1+scfll+8uNEBtGgVJ2X05IlhLxlwnScHpFiSs73U+8y5ItCOEmOaJb/res2FD24MqaRv32QJ2BT/gErNnJ9udW6cd1x0wR3P/IMzWewXLjoe6SBgLDslTVRquI+0vZnMyZFCvQHlpjjZSmWYOBwlKTV/QEk286adCBro2711aXYVrQvnkyKXZdnjlTLZ0qTl/fjJBEceX90n7Gdr9yERnnzzMkJrf2HqTSMUMQ/Sk3W4makauGTBq0bFJP11zrBHJf4uYNwCAkjU+Zb8kmIlP5933qmQlsS/1iOPowGdk+wOaVOI55lGiu16Tjtzj9DUgcpC17SJU8FgoVcGUlcZDJE364lVC8G/pHkoK7urctffSEYl4blHoQOtxWJVNtHOl5W7HtRHlx/KoYtIoNH2mbANWsk7ICP4TQifNUNVFpDVObkbCXb+qaC4jxrvA2WmYYqxEY60AaPdXYo3/8ZupO2r1ZboVGcmAr9ri1U4zrzjy0MYILhX/ypJwk4Z4sjzl3dBaQvedKKmUuBCar0ES91DvdE2nRhvHQwUIpe93b8nOvG5k3u1RRrAgDsI6kSqK5pzUMtAefcqaMWdvciL/TTcGqanH0s7+YEg52eFy1Kfebb5xv0zaClFRPZI87jj76xZNotEgWa5knJLZ90tt2RsO2UrbfXJncwJalrUXEcU/vr8/qIA21si4AXew0FB0H36U1UDtv2S5djGxpdLhmSHqAAdcA5TLHpBPEpuTb6oowKbLld5fKQTkzBvpBNo7hQZKoKnrkchYQ8FZvJaus838r6b/x0dBOa932w90XXbC/8eqCUoW1qxWbd4i4L9YAEoiozGcU0LLXVIEP4z3/A5XDVedoLgX9GcwDJVzNwXGk8sZQiy7ycSGEIiWlmYxPD51p/LFJ8By0Z832mJiN4LI5zgS4QWxS5f138e63UpaVkg+SZrOfzlDiGTD36CggqNi+UdLM40OIhq5tNTahxEcI7zNQqbjjSsxS4XBaqdvPKSOUrRCUztIoJ0NnI+8rxYgeDaLHTcNkHGjS8jl9rQUJ06iNHMRHTmv0TFurhjh9ll+G5EodFcDxdghYLtYBQKuoGkhwjY9X8MpiOi+L+","tag":"fLEMI1DAZKJKkUrmXUZaSG6oCe+SBX9PaV9Ej8wiwsQ="};
+
+    const te = new TextEncoder();
+    const td = new TextDecoder();
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function bytesToB64(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function concatBytes(...arrays) {
+      let total = 0;
+      for (const a of arrays) total += a.length;
+      const out = new Uint8Array(total);
+      let off = 0;
+      for (const a of arrays) {
+        out.set(a, off);
+        off += a.length;
+      }
+      return out;
+    }
+
+    function u32be(n) {
+      return new Uint8Array([(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]);
+    }
+
+    function constTimeEqual(a, b) {
+      if (a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+      return diff === 0;
+    }
+
+    // Pure-JS SHA-256 / HMAC-SHA256 / PBKDF2 Fallback (damit file:// überall läuft)
+    const K256 = new Uint32Array([
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ]);
+
+    function sha256Sync(msg) {
+      const H = new Uint32Array([
+        0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+        0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+      ]);
+      const bitLen = msg.length * 8;
+      const padLen = ((msg.length + 9 + 63) & ~63);
+      const padded = new Uint8Array(padLen);
+      padded.set(msg);
+      padded[msg.length] = 0x80;
+      const hi = Math.floor(bitLen / 0x100000000);
+      const lo = bitLen >>> 0;
+      const dv = new DataView(padded.buffer);
+      dv.setUint32(padLen - 8, hi, false);
+      dv.setUint32(padLen - 4, lo, false);
+
+      const W = new Uint32Array(64);
+      for (let off = 0; off < padLen; off += 64) {
+        for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
+        for (let i = 16; i < 64; i++) {
+          const w15 = W[i - 15], w2 = W[i - 2];
+          const s0 = ((w15 >>> 7) | (w15 << 25)) ^ ((w15 >>> 18) | (w15 << 14)) ^ (w15 >>> 3);
+          const s1 = ((w2 >>> 17) | (w2 << 15)) ^ ((w2 >>> 19) | (w2 << 13)) ^ (w2 >>> 10);
+          W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+        }
+        let a=H[0], b=H[1], c=H[2], d=H[3], e=H[4], f=H[5], g=H[6], h=H[7];
+        for (let i = 0; i < 64; i++) {
+          const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+          const ch = (e & f) ^ ((~e) & g);
+          const t1 = (h + S1 + ch + K256[i] + W[i]) >>> 0;
+          const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0;
+          d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+        H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+      }
+      const out = new Uint8Array(32);
+      const odv = new DataView(out.buffer);
+      for (let i = 0; i < 8; i++) odv.setUint32(i * 4, H[i], false);
+      return out;
+    }
+
+    function hmacSha256Sync(key, msg) {
+      const k = key.length > 64 ? sha256Sync(key) : key;
+      const ipad = new Uint8Array(64 + msg.length);
+      const opad = new Uint8Array(64 + 32);
+      for (let i = 0; i < 64; i++) {
+        const b = i < k.length ? k[i] : 0;
+        ipad[i] = b ^ 0x36;
+        opad[i] = b ^ 0x5c;
+      }
+      ipad.set(msg, 64);
+      opad.set(sha256Sync(ipad), 64);
+      return sha256Sync(opad);
+    }
+
+    function pbkdf2Sync(pwd, salt, iter, dkLen) {
+      const blocks = Math.ceil(dkLen / 32);
+      const out = new Uint8Array(blocks * 32);
+      for (let b = 1; b <= blocks; b++) {
+        let u = hmacSha256Sync(pwd, concatBytes(salt, u32be(b)));
+        const t = new Uint8Array(u);
+        for (let j = 1; j < iter; j++) {
+          u = hmacSha256Sync(pwd, u);
+          for (let k = 0; k < 32; k++) t[k] ^= u[k];
+        }
+        out.set(t, (b - 1) * 32);
+      }
+      return out.slice(0, dkLen);
+    }
+
+    const hasSubtle = !!(window.crypto && window.crypto.subtle);
+
+    async function deriveKeys(pin, salt, iter) {
+      const pwd = te.encode(pin);
+      if (hasSubtle) {
+        const baseKey = await window.crypto.subtle.importKey("raw", pwd, "PBKDF2", false, ["deriveBits"]);
+        const bits = await window.crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" },
+          baseKey,
+          512
+        );
+        const dk = new Uint8Array(bits);
+        return { encKey: dk.slice(0, 32), macKey: dk.slice(32, 64) };
+      }
+      const dk = pbkdf2Sync(pwd, salt, iter, 64);
+      return { encKey: dk.slice(0, 32), macKey: dk.slice(32, 64) };
+    }
+
+    async function hmacSha256(keyBytes, msgBytes) {
+      if (hasSubtle) {
+        const k = await window.crypto.subtle.importKey(
+          "raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+        );
+        return new Uint8Array(await window.crypto.subtle.sign("HMAC", k, msgBytes));
+      }
+      return hmacSha256Sync(keyBytes, msgBytes);
+    }
+
+    async function decryptVault(payload, pin) {
+      const salt = b64ToBytes(payload.salt);
+      const nonce = b64ToBytes(payload.nonce);
+      const ct = b64ToBytes(payload.ct);
+      const tag = b64ToBytes(payload.tag);
+
+      const { encKey, macKey } = await deriveKeys(pin, salt, payload.iter);
+      const calcTag = await hmacSha256(macKey, concatBytes(salt, nonce, ct));
+      if (!constTimeEqual(calcTag, tag)) {
+        throw new Error("INVALID_PIN");
+      }
+
+      const pt = new Uint8Array(ct.length);
+      const blocks = Math.ceil(ct.length / 32);
+      for (let i = 0; i < blocks; i++) {
+        const ks = await hmacSha256(encKey, concatBytes(nonce, u32be(i)));
+        const start = i * 32;
+        const end = Math.min(start + 32, ct.length);
+        for (let j = 0; j < end - start; j++) {
+          pt[start + j] = ct[start + j] ^ ks[j];
+        }
+      }
+      return JSON.parse(td.decode(pt));
+    }
+
+    async function encryptVaultJs(obj, pin, iter = 30000) {
+      const salt = new Uint8Array(16);
+      const nonce = new Uint8Array(16);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(salt);
+        window.crypto.getRandomValues(nonce);
+      } else {
+        for (let i = 0; i < 16; i++) {
+          salt[i] = Math.floor(Math.random() * 256);
+          nonce[i] = Math.floor(Math.random() * 256);
+        }
+      }
+      const pt = te.encode(JSON.stringify(obj));
+      const { encKey, macKey } = await deriveKeys(pin, salt, iter);
+      const ct = new Uint8Array(pt.length);
+      const blocks = Math.ceil(pt.length / 32);
+      for (let i = 0; i < blocks; i++) {
+        const ks = await hmacSha256(encKey, concatBytes(nonce, u32be(i)));
+        const start = i * 32;
+        const end = Math.min(start + 32, pt.length);
+        for (let j = 0; j < end - start; j++) {
+          ct[start + j] = pt[start + j] ^ ks[j];
+        }
+      }
+      const tag = await hmacSha256(macKey, concatBytes(salt, nonce, ct));
+      return {
+        v: 1,
+        alg: "PBKDF2-HMAC-SHA256/HMAC-CTR-EtM",
+        iter,
+        salt: bytesToB64(salt),
+        nonce: bytesToB64(nonce),
+        ct: bytesToB64(ct),
+        tag: bytesToB64(tag)
+      };
+    }
+
+    // =========================================================================
+    // UI-Steuerung: Funktionsbeschreibung | Echter Lückentext | Klartext (PIN)
+    // =========================================================================
+    let decryptedData = null;
+
+    const slots = Array.from(document.querySelectorAll(".fb-slot"));
+    const btnModeFunctional = document.getElementById("btnModeFunctional");
+    const btnModeBlank = document.getElementById("btnModeBlank");
+    const btnModeUnlocked = document.getElementById("btnModeUnlocked");
+    const modeButtons = [btnModeFunctional, btnModeBlank, btnModeUnlocked];
+
+    const pinForm = document.getElementById("pinForm");
+    const pinInput = document.getElementById("pinInput");
+    const btnUnlock = document.getElementById("btnUnlock");
+    const btnLock = document.getElementById("btnLock");
+    const btnPrint = document.getElementById("btnPrint");
+    const vaultStatus = document.getElementById("vaultStatus");
+    const modeIndicator = document.getElementById("modeIndicator");
+    const vaultSection = document.getElementById("vaultSection");
+    const vaultDecryptedText = document.getElementById("vaultDecryptedText");
+
+    function setStatus(msg, type) {
+      if (!msg) {
+        vaultStatus.textContent = "";
+        vaultStatus.className = "vault-status";
+        return;
+      }
+      vaultStatus.textContent = msg;
+      vaultStatus.className = "vault-status visible " + (type || "");
+    }
+
+    function renderSlots(mode) {
+      modeButtons.forEach((b) => {
+        b.classList.toggle("active", b.dataset.target === mode);
+      });
+
+      slots.forEach((el) => {
+        el.dataset.mode = mode;
+        const key = el.dataset.key;
+        const bid = el.dataset.burnId || "";
+        if (mode === "functional") {
+          el.textContent = el.dataset.functional || "";
+          el.title = bid ? "Fensterbrief-Feld · künftige Vokabel-Burn-ID: " + bid : "";
+          el.removeAttribute("aria-label");
+        } else if (mode === "blank") {
+          el.textContent = "";
+          el.title = bid ? "Leeres Fensterbrief-Feld (" + bid + ")" : "Leeres Fensterbrief-Feld";
+          el.setAttribute("aria-label", "Leeres Fensterbrief-Feld");
+        } else if (mode === "unlocked" && decryptedData) {
+          el.textContent = decryptedData[key] || el.dataset.functional || "";
+          el.title = bid ? "Entschlüsselter Klartext · Burn-ID: " + bid : "";
+          el.removeAttribute("aria-label");
+        }
+      });
+
+      if (mode === "functional") {
+        modeIndicator.textContent = "Ansicht: Abstrakte Funktionsbeschreibung (öffentlich)";
+        vaultSection.classList.remove("unlocked");
+        vaultDecryptedText.textContent = "";
+      } else if (mode === "blank") {
+        modeIndicator.textContent = "Ansicht: Echter Lückentext (Datenfelder vollständig ausgeblendet)";
+        vaultSection.classList.remove("unlocked");
+        vaultDecryptedText.textContent = "";
+      } else if (mode === "unlocked" && decryptedData) {
+        modeIndicator.textContent = "Ansicht: Klartext entsperrt (PIN-Tresor aktiv · Fantasiedaten)";
+        vaultSection.classList.add("unlocked");
+        vaultDecryptedText.textContent = decryptedData.tresor_notiz || "";
+      }
+    }
+
+    btnModeFunctional.addEventListener("click", () => renderSlots("functional"));
+    btnModeBlank.addEventListener("click", () => renderSlots("blank"));
+    btnModeUnlocked.addEventListener("click", () => {
+      if (decryptedData) {
+        renderSlots("unlocked");
+      } else {
+        setStatus("Zum Freischalten der Fantasiedaten bitte oben die Test-PIN 2612 eingeben und auf „Entsperren“ klicken.", "");
+        pinInput.focus();
+        pinInput.select();
+      }
+    });
+
+    pinForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pin = (pinInput.value || "").trim();
+      if (!pin) {
+        setStatus("Bitte eine PIN eingeben.", "error");
+        pinInput.focus();
+        return;
+      }
+      btnUnlock.disabled = true;
+      btnUnlock.textContent = "Prüfe…";
+      setStatus("", "");
+      try {
+        decryptedData = await decryptVault(VAULT_PAYLOAD, pin);
+        pinInput.value = "";
+        pinInput.style.display = "none";
+        btnUnlock.style.display = "none";
+        btnLock.style.display = "inline-block";
+        btnModeUnlocked.classList.remove("locked");
+        btnModeUnlocked.title = "Entschlüsselte Fantasiedaten anzeigen";
+        renderSlots("unlocked");
+        setStatus("Tresor entsperrt: Die verschlüsselten Fantasie-Klartextdaten wurden lokal im Browser freigeschaltet.", "ok");
+      } catch (err) {
+        decryptedData = null;
+        setStatus("PIN nicht korrekt – der Tresor bleibt versiegelt.", "error");
+        pinInput.select();
+      } finally {
+        btnUnlock.disabled = false;
+        btnUnlock.textContent = "Entsperren";
+      }
+    });
+
+    btnLock.addEventListener("click", () => {
+      decryptedData = null;
+      btnModeUnlocked.classList.add("locked");
+      btnModeUnlocked.title = "Zum Entsperren Test-PIN 2612 eingeben";
+      btnLock.style.display = "none";
+      pinInput.style.display = "inline-block";
+      btnUnlock.style.display = "inline-block";
+      renderSlots("functional");
+      setStatus("Tresor wieder gesperrt – Klartext aus dem Arbeitsspeicher entfernt.", "");
+    });
+
+    btnPrint.addEventListener("click", () => window.print());
+
+    // === Lokales Autor-Werkzeug ===
+    const authorModal = document.getElementById("authorModal");
+    const btnAuthorTool = document.getElementById("btnAuthorTool");
+    const btnAuthorClose = document.getElementById("btnAuthorClose");
+    const btnAuthorEncrypt = document.getElementById("btnAuthorEncrypt");
+    const genPin = document.getElementById("genPin");
+    const genJson = document.getElementById("genJson");
+    const genOut = document.getElementById("genOut");
+
+    function openAuthorModal() {
+      const templateObj = decryptedData ? decryptedData : {
+        mandant_name: "Vorname Nachname",
+        mandant_ort: "PLZ Ort",
+        mandant_kontakt: "mail@beispiel.de · Telefon",
+        mandant_behinderung: "Konkrete Barriere / Details",
+        kasse_filiale: "Vollständige Geschäftsstelle mit Adresse",
+        kasse_kurz: "Kurzbezeichnung Geschäftsstelle",
+        kasse_nummer: "Versicherten- oder Aktenzeichen",
+        kasse_postfach: "E-Mail-Adresse Gegenstelle",
+        schalter_termin: "Datum, Uhrzeit",
+        schalter_person: "Name Ansprechperson",
+        nachweis_dokument: "Mitzuführende Nachweise",
+        zahlungs_ref: "BT-K26C26-S3-...",
+        tresor_notiz: "Vertrauliche Mandatsnotiz hinter der PIN."
+      };
+      genJson.value = JSON.stringify(templateObj, null, 2);
+      genOut.value = "";
+      authorModal.classList.add("open");
+    }
+
+    btnAuthorTool.addEventListener("click", openAuthorModal);
+    btnAuthorClose.addEventListener("click", () => authorModal.classList.remove("open"));
+    authorModal.addEventListener("click", (e) => {
+      if (e.target === authorModal) authorModal.classList.remove("open");
+    });
+
+    btnAuthorEncrypt.addEventListener("click", async () => {
+      const pin = (genPin.value || "").trim();
+      if (!pin) {
+        genOut.value = "Bitte zuerst eine PIN oben eintragen.";
+        return;
+      }
+      try {
+        const parsed = JSON.parse(genJson.value);
+        const enc = await encryptVaultJs(parsed, pin, 30000);
+        genOut.value = "const VAULT_PAYLOAD = " + JSON.stringify(enc) + ";";
+      } catch (err) {
+        genOut.value = "Fehler im JSON: " + err.message;
+      }
+    });
+
+    if (window.location.hash === "#autor") {
+      openAuthorModal();
+    }
+
+    renderSlots("functional");
+  })();
+  </script>
+</body>
+</html>
